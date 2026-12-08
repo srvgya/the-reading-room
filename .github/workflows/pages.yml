@@ -27,9 +27,16 @@ jobs:
           BASE = "https://sarvagyaa.substack.com"
           HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36", "Accept": "application/rss+xml, application/xml, application/json, text/xml, */*", "Referer": BASE + "/"}
           def get(url):
-              req = urllib.request.Request(url, headers=HEADERS)
-              with urllib.request.urlopen(req, timeout=30) as response:
-                  return response.read()
+              last_error = None
+              for candidate in (url, "https://proxy.cors.dev/" + url):
+                  try:
+                      req = urllib.request.Request(candidate, headers=HEADERS)
+                      with urllib.request.urlopen(req, timeout=45) as response:
+                          return response.read()
+                  except Exception as error:
+                      last_error = error
+                      print("Fetch attempt failed:", candidate, error)
+              raise last_error
           def plain(value):
               return re.sub(r"\\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", value or ""))).strip()
           posts = []
