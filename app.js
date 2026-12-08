@@ -1,6 +1,6 @@
 (() => {
 const FEED_URLS=['/api/feed','/.netlify/functions/feed'];
-const view=document.getElementById('view'),status=document.getElementById('feed-status'),menu=document.querySelector('.main-nav'),toggle=document.querySelector('.menu-toggle');
+const view=document.getElementById('view'),status=document.getElementById('feed-status'),menu=document.querySelector('.main-nav'),toggle=document.querySelector('.menu-toggle'),themeToggle=document.querySelector('.theme-toggle');
 if(!view)return;let posts=[],feedError='';
 const sections={
 ramblings:{title:'Ramblings',eyebrow:'FILE 01 / UNFILED THOUGHTS',intro:'Loose observations, passing preoccupations and notes from the margins.'},
@@ -15,7 +15,7 @@ const tags=(p.categories||[p.category||'']).join(' ').toLowerCase(),t=(p.title+'
 if(/collaborat|co-auth|joint|conversation|interview/.test(t))return'collaborations';
 if(/book review|review of|review:|books reviewed|reading notes|book notes|novel|author|isbn/.test(t)||/books?\s*(review|criticism)/.test(tags))return'books-reviewed';
 if(/personal essay|memoir|personal reflection|my experience|i remember|growing up|diary/.test(t))return'personal-essays';
-if(/rambling|miscellaneous|notes|journal/.test(tags))return'ramblings';
+if(/rambling|miscellaneous|notes/.test(tags))return'ramblings';
 return'ramblings';
 }
 function cards(items){
@@ -56,7 +56,7 @@ const h=window.location.hash.replace(/^#\/?/,'');const m=h.match(/^read\/(.+)$/)
 if(m)article(decodeURIComponent(m[1]));else if(h==='bookshelf')view.innerHTML=bookshelf();else if(h==='about')view.innerHTML=about();else if(sections[h]){const s=sections[h];view.innerHTML=shell(s.eyebrow,s.title,s.intro,cards(posts.filter(p=>categoryFor(p)===h)));}else home();
 if(menu)menu.classList.remove('open');if(toggle)toggle.setAttribute('aria-expanded','false');
 document.querySelectorAll('.main-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#/'+h));
-if(!m)document.title='The Reading Room — Sarvagya';if(h)window.scrollTo(0,0);
+if(!m)document.title='The Reading Room — Sarvagya';window.scrollTo({top:0,behavior:'instant'});
 }
 async function loadFeed(){
 let last='No response from the feed service';
@@ -69,5 +69,10 @@ posts=data.posts;feedError='';status.classList.remove('error');status.querySelec
 feedError=last;status.classList.add('error');status.querySelector('.status-text').textContent='CONNECTION FAILED · RETRYING';status.title=last;route();
 }
 if(toggle)toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+const savedTheme=localStorage.getItem('trr-theme');
+if(savedTheme==='dark')document.documentElement.dataset.theme='dark';
+function syncThemeButton(){if(!themeToggle)return;const dark=document.documentElement.dataset.theme==='dark';themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');themeToggle.querySelector('.theme-label').textContent=dark?'LIGHT':'DARK';}
+syncThemeButton();
+if(themeToggle)themeToggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme==='dark';if(dark)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme='dark';localStorage.setItem('trr-theme',dark?'light':'dark');syncThemeButton();});
 window.addEventListener('hashchange',route);if(!window.location.hash)window.location.hash='/home';route();loadFeed();window.setInterval(loadFeed,5*60*1000);
 })();
