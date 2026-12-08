@@ -665,7 +665,7 @@ footer{margin-top:0;background:#0a0a09;color:#eee9df;border:0;border-top:1px sol
 .mw-stage:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background-image:radial-gradient(#9bafc2 .65px,transparent .65px);background-size:14px 14px;mask-image:linear-gradient(transparent,#000 14%,#000 85%,transparent)}
 .mw-earth{position:absolute;z-index:3;left:50%;top:47%;width:clamp(230px,32vw,410px);aspect-ratio:1;transform:translate(-50%,-50%) rotateY(var(--turn,0deg));transform-style:preserve-3d;cursor:grab;touch-action:none;filter:drop-shadow(0 24px 20px rgba(27,48,69,.22));transition:filter .25s}
 .mw-earth:active{cursor:grabbing;filter:drop-shadow(0 32px 24px rgba(27,48,69,.3))}
-.mw-earth-image{position:absolute;inset:0;background-image:url('/assets/collage-atlas.jpg');background-size:200% 200%;background-position:0 0;background-repeat:no-repeat;mix-blend-mode:multiply;border-radius:50%;transform:translateZ(12px)}
+.mw-earth-image{position:absolute;inset:0;background-image:url('/assets/earth-object.jpg');background-size:contain;background-position:center;background-repeat:no-repeat;mix-blend-mode:multiply;border-radius:50%;transform:translateZ(12px)}
 .mw-earth-orbit{position:absolute;inset:4%;border:1px solid rgba(36,89,130,.2);border-radius:50%;transform:rotateX(68deg) rotateZ(-20deg);pointer-events:none}
 .mw-title{position:absolute;z-index:5;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-7deg);display:flex;flex-direction:column;align-items:flex-start;margin:0;color:#173d70;font:600 clamp(64px,11vw,150px)/.65 "Caveat",cursive;letter-spacing:-.09em;text-shadow:0 2px 0 rgba(255,255,255,.5);pointer-events:none}
 .mw-title span:first-child{padding-left:.22em;transform:rotate(3deg)}
