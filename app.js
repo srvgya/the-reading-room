@@ -25,7 +25,7 @@ return'<div class="post-list">'+items.map((p,i)=>'<article class="post-row"><spa
 function shell(eyebrow,title,intro,content){return'<section class="archive-page"><div class="page-heading"><div class="page-code">'+esc(eyebrow)+'</div><h1>'+esc(title)+'<span>.</span></h1><p>'+esc(intro)+'</p><div class="heading-rule"><span>THE READING ROOM / INDEXED PAPERS</span><span>'+String(posts.length).padStart(3,'0')+' ENTRIES IN RECORD</span></div></div>'+content+'</section>';}
 function home(){
 view.innerHTML='<section class="rr-home" aria-label="The Reading Room interactive home">'+
-'<a class="rr-corner" href="#/home">THE READING ROOM<span>.</span></a>'+
+'<a class="rr-corner" href="#/home">THE READING ROOM<span>.</span></a><button class="rr-theme-toggle" type="button" data-rr-theme aria-label="Switch colour theme">◐</button><button class="rr-theme-toggle" type="button" data-rr-theme aria-label="Switch colour theme">◐</button>'+
 '<div class="rr-stage">'+
 '<img class="rr-star rr-star-a" src="/assets/hanging-stars.webp" alt="" data-rr-drag style="--x:12%;--y:12%;--w:clamp(120px,17vw,230px);--rot:-5deg">'+
 '<img class="rr-star rr-star-b" src="/assets/hanging-stars.webp" alt="" data-rr-drag style="--x:86%;--y:17%;--w:clamp(105px,15vw,200px);--rot:8deg">'+
@@ -53,13 +53,13 @@ view.querySelector('.rr-start-button').addEventListener('click',()=>{sessionStor
 }
 function archive(){
 const links=[['Ramblings','Loose thoughts and passing observations','#/ramblings'],['Personal Essays','Longer pieces and first-person writing','#/personal-essays'],['Books Reviewed','Books read closely and argued with','#/books-reviewed'],['Collaborations','Writing made with others','#/collaborations'],['The Bookshelf','A growing reading register','#/bookshelf'],['About','A note from the keeper of this place','#/about']];
-view.innerHTML='<section class="rr-subpage"><a class="rr-corner" href="#/home">THE READING ROOM<span>.</span></a><a class="rr-back" href="#/home">← BACK TO MY WORLD</a><h1>Welcome to my world.</h1><p class="rr-subtitle">A little archive of things I have read, written, collected and kept.</p><div class="rr-archive-links">'+links.map((x,i)=>'<a href="'+x[2]+'" class="rr-archive-link"><span>0'+(i+1)+'</span><strong>'+x[0]+'</strong><small>'+x[1]+'</small><b>↗</b></a>').join('')+'</div></section>';
+view.innerHTML='<section class="rr-subpage"><a class="rr-corner" href="#/home">THE READING ROOM<span>.</span></a><button class="rr-theme-toggle" type="button" data-rr-theme aria-label="Switch colour theme">◐</button><a class="rr-back" href="#/home">← BACK TO MY WORLD</a><h1>Welcome to my world.</h1><p class="rr-subtitle">A little archive of things I have read, written, collected and kept.</p><div class="rr-archive-links">'+links.map((x,i)=>'<a href="'+x[2]+'" class="rr-archive-link"><span>0'+(i+1)+'</span><strong>'+x[0]+'</strong><small>'+x[1]+'</small><b>↗</b></a>').join('')+'</div></section>';
 }
 function memories(){
-view.innerHTML='<section class="rr-subpage rr-memory-page"><a class="rr-corner" href="#/home">THE READING ROOM<span>.</span></a><a class="rr-back" href="#/home">← BACK TO MY WORLD</a><h1>These memories make me smile.</h1><p class="rr-subtitle">A little gallery of people, places and moments. Photographs will find their place here.</p><div class="rr-memory-empty">A PLACE FOR THE THINGS I WANT TO REMEMBER <span>♡</span></div></section>';
+view.innerHTML='<section class="rr-subpage rr-memory-page"><a class="rr-corner" href="#/home">THE READING ROOM<span>.</span></a><button class="rr-theme-toggle" type="button" data-rr-theme aria-label="Switch colour theme">◐</button><a class="rr-back" href="#/home">← BACK TO MY WORLD</a><h1>These memories make me smile.</h1><p class="rr-subtitle">A little gallery of people, places and moments. Photographs will find their place here.</p><div class="rr-memory-empty">A PLACE FOR THE THINGS I WANT TO REMEMBER <span>♡</span></div></section>';
 }
 function achievements(){
-view.innerHTML='<section class="rr-subpage rr-achievement-page"><a class="rr-corner" href="#/home">THE READING ROOM<span>.</span></a><a class="rr-back" href="#/home">← BACK TO MY WORLD</a><h1>Achievement made!</h1><p class="rr-subtitle">A record of milestones, tournaments, work and things worth celebrating.</p><div class="rr-memory-empty">THE ACHIEVEMENTS ARE WAITING TO BE ADDED <span>✳</span></div></section>';
+view.innerHTML='<section class="rr-subpage rr-achievement-page"><a class="rr-corner" href="#/home">THE READING ROOM<span>.</span></a><button class="rr-theme-toggle" type="button" data-rr-theme aria-label="Switch colour theme">◐</button><a class="rr-back" href="#/home">← BACK TO MY WORLD</a><h1>Achievement made!</h1><p class="rr-subtitle">A record of milestones, tournaments, work and things worth celebrating.</p><div class="rr-memory-empty">THE ACHIEVEMENTS ARE WAITING TO BE ADDED <span>✳</span></div></section>';
 }
 function bookshelf(){
 const books=[['The Human Condition','Hannah Arendt','POLITICAL THEORY'],['Ways of Seeing','John Berger','ART & CULTURE'],['The Argumentative Indian','Amartya Sen','INDIA & IDEAS'],['The Fire Next Time','James Baldwin','ESSAYS']];
@@ -103,6 +103,7 @@ feedError=last;status.classList.add('error');status.querySelector('.status-text'
 if(toggle)toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
 const savedTheme=localStorage.getItem('trr-theme');
 document.documentElement.dataset.theme=savedTheme==='light'?'light':'dark';
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rr-theme]');if(!t)return;const light=document.documentElement.dataset.theme==='light';document.documentElement.dataset.theme=light?'dark':'light';localStorage.setItem('trr-theme',light?'dark':'light');});
 function syncThemeButton(){if(!themeToggle)return;const dark=document.documentElement.dataset.theme==='dark';themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');themeToggle.querySelector('.theme-label').textContent=dark?'LIGHT':'DARK';}
 syncThemeButton();
 if(themeToggle)themeToggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme==='dark';if(dark)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme='dark';localStorage.setItem('trr-theme',dark?'light':'dark');syncThemeButton();});
