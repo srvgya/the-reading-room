@@ -826,3 +826,14 @@ body.immersive-home a,body.immersive-home button,body.rr-interior a,body.rr-inte
 .rr-interior-bar{padding:17px 18px}.rr-interior-actions{gap:10px;font-size:8px}.rr-interior-brand{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.rr-entry,.rr-object,.rr-start{transition:none!important}}
+
+/* Selected milestones */
+.achievement-groups{max-width:940px;margin:66px 0 0}
+.achievement-group{padding:0 0 42px;margin:0 0 42px;border-bottom:1px solid var(--line)}
+.achievement-label{font:10px var(--mono);letter-spacing:.16em;color:var(--accent);margin-bottom:22px}
+.achievement-feature{display:grid;grid-template-columns:100px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.achievement-year{font:11px var(--mono);letter-spacing:.08em;color:var(--muted);padding-top:8px}
+.achievement-feature h2{font:400 clamp(22px,3vw,32px)/1.12 var(--serif);letter-spacing:-.035em;margin:0 0 9px;color:var(--ink)}
+.achievement-feature p{max-width:680px;margin:0;color:var(--muted);font:15px/1.7 var(--serif)}
+.achievement-footnote{font:9px var(--mono);letter-spacing:.15em;color:var(--soft);padding:8px 0 40px}
+@media(max-width:600px){.achievement-feature{grid-template-columns:68px 1fr;gap:12px}.achievement-feature p{font-size:14px}}
