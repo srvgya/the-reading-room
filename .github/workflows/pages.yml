@@ -23,7 +23,7 @@ jobs:
           cp index.html app.js styles.css *.webp _site/
           cp -r assets _site/assets
           python3 - <<'PY'
-          import html, json, re, time, urllib.request, xml.etree.ElementTree as ET
+          import html, json, re, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
           BASE = "https://sarvagyaa.substack.com"
           HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36", "Accept": "application/rss+xml, application/xml, application/json, text/xml, */*", "Referer": BASE + "/"}
           def get(url):
@@ -64,7 +64,7 @@ jobs:
                       continue
                   body = item.get("body_html") or ""
                   try:
-                      detail = json.loads(get(BASE + "/api/v1/posts/" + urllib.request.quote(slug)))
+                      detail = json.loads(get(BASE + "/api/v1/posts/" + urllib.parse.quote(slug)))
                       body = detail.get("body_html") or body
                   except Exception as detail_error:
                       print("Could not fetch full post", slug, detail_error)
