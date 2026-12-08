@@ -918,3 +918,103 @@ body.immersive-home, body.immersive-home * { cursor:url('/pixel-cursor-source.we
  .rr-memories-link img { max-height:clamp(100px,20vh,150px); }
  .rr-achievement-link img { max-height:clamp(80px,16vh,120px); }
 }
+
+/* FINAL VISUAL FIX: crop source whitespace, blend white image backdrops into the page,
+   enlarge the three navigation artworks, and use the browser-sized pixel cursor. */
+body, body * { cursor: url('/assets/pixel-cursor-48.webp') 3 3, auto !important; }
+.rr-entry { background:var(--paper) !important; }
+.rr-start {
+  width:min(680px,82vw) !important;
+  height:clamp(150px,30vw,270px) !important;
+  aspect-ratio:auto !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  filter:none !important;
+}
+.rr-start img {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center 52% !important;
+  mix-blend-mode:multiply;
+  image-rendering:pixelated;
+}
+.rr-world {
+  background:var(--paper) !important;
+  padding:clamp(82px,11vh,112px) 20px 28px !important;
+}
+.rr-home-menu {
+  width:min(700px,86vw) !important;
+  max-height:calc(100vh - 120px) !important;
+  gap:clamp(8px,1.8vh,18px) !important;
+  overflow:visible !important;
+}
+.rr-home-link {
+  display:flex !important;
+  width:100% !important;
+  height:auto !important;
+  flex:0 0 auto !important;
+  min-height:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+  cursor:pointer !important;
+}
+.rr-home-link img {
+  display:block !important;
+  width:100% !important;
+  height:clamp(86px,13vh,132px) !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  background:transparent !important;
+  mix-blend-mode:multiply;
+  filter:none !important;
+}
+.rr-welcome-link img { height:clamp(82px,12vh,118px) !important; }
+.rr-memories-link img { height:clamp(140px,24vh,215px) !important; }
+.rr-achievement-link img { height:clamp(104px,17vh,155px) !important; }
+.rr-home-link:hover,.rr-home-link:focus-visible {
+  transform:scale(1.025) !important;
+  filter:none !important;
+  outline:2px solid var(--accent) !important;
+  outline-offset:5px;
+}
+.rr-stars-art {
+  width:clamp(90px,13vw,170px) !important;
+  max-height:30vh !important;
+  mix-blend-mode:multiply;
+  opacity:1 !important;
+}
+.rr-entry .rr-theme,.rr-world .rr-theme {
+  background:transparent !important;
+  border:1px solid currentColor !important;
+  border-radius:50% !important;
+  width:86px !important;
+  min-width:86px !important;
+  height:42px !important;
+  padding:0 12px !important;
+  font:10px var(--mono) !important;
+}
+:root[data-theme="dark"] .rr-start img,
+:root[data-theme="dark"] .rr-home-link img,
+:root[data-theme="dark"] .rr-stars-art { mix-blend-mode:screen; }
+@media(max-width:600px) {
+  .rr-start { width:90vw !important; height:clamp(115px,35vw,180px) !important; }
+  .rr-home-menu { width:min(520px,92vw) !important; gap:clamp(8px,1.6vh,14px) !important; }
+  .rr-welcome-link img { height:clamp(65px,10vh,88px) !important; }
+  .rr-memories-link img { height:clamp(112px,19vh,155px) !important; }
+  .rr-achievement-link img { height:clamp(82px,14vh,112px) !important; }
+  .rr-stars-art { width:76px !important; top:10vh !important; }
+}
+@media(max-height:650px) {
+  .rr-home-menu { gap:5px !important; }
+  .rr-welcome-link img { height:10vh !important; }
+  .rr-memories-link img { height:18vh !important; }
+  .rr-achievement-link img { height:13vh !important; }
+}
