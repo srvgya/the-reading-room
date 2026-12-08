@@ -1,5 +1,5 @@
 (() => {
-const FEED_URLS=['/api/feed','/.netlify/functions/feed'];
+const FEED_URLS=['./feed.json'];
 const view=document.getElementById('view'),status=document.getElementById('feed-status'),menu=document.querySelector('.main-nav'),toggle=document.querySelector('.menu-toggle'),themeToggle=document.querySelector('.theme-toggle');
 if(!view)return;let posts=[],feedError='';
 const sections={
@@ -33,7 +33,7 @@ document.documentElement.dataset.theme=next;localStorage.setItem('trr-theme',nex
 }
 function home(){
 document.body.classList.add('immersive-home');
-view.innerHTML='<div class="rr-immersive"><section class="rr-entry" aria-label="The Reading Room entrance"><button class="rr-start" type="button" aria-label="Start"><img src="/start-button-source.webp" alt="Start"></button><button class="rr-theme" type="button">DARK</button></section><section class="rr-world" hidden><div class="rr-corner">THE READING ROOM</div><img class="rr-stars-art" src="/blue-hanging-stars-source.webp" alt="" aria-hidden="true"><nav class="rr-home-menu" aria-label="Explore The Reading Room"><a class="rr-home-link rr-welcome-link" href="#/archive"><img src="/welcome-to-my-world-source.webp" alt="Welcome to my world"></a><a class="rr-home-link rr-memories-link" href="#/memories"><img src="/memories-plaque-source.webp" alt="These memories make me smile"></a><a class="rr-home-link rr-achievement-link" href="#/achievements"><img src="/achievement-made-source.webp" alt="Achievement made"></a></nav><button class="rr-theme" type="button">DARK</button></section></div>';
+view.innerHTML='<div class="rr-immersive"><section class="rr-entry" aria-label="The Reading Room entrance"><button class="rr-start" type="button" aria-label="Start"><img src="./start-button-source.webp" alt="Start"></button><button class="rr-theme" type="button">DARK</button></section><section class="rr-world" hidden><div class="rr-corner">THE READING ROOM</div><img class="rr-stars-art" src="./blue-hanging-stars-source.webp" alt="" aria-hidden="true"><nav class="rr-home-menu" aria-label="Explore The Reading Room"><a class="rr-home-link rr-welcome-link" href="#/archive"><img src="./welcome-to-my-world-source.webp" alt="Welcome to my world"></a><a class="rr-home-link rr-memories-link" href="#/memories"><img src="./memories-plaque-source.webp" alt="These memories make me smile"></a><a class="rr-home-link rr-achievement-link" href="#/achievements"><img src="./achievement-made-source.webp" alt="Achievement made"></a></nav><button class="rr-theme" type="button">DARK</button></section></div>';
 const entry=view.querySelector('.rr-entry'),world=view.querySelector('.rr-world');
 view.querySelectorAll('.rr-theme').forEach(b=>b.addEventListener('click',flipTheme));
 updateThemeLabels();
