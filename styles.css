@@ -34,3 +34,9 @@ footer{border-top:1px solid var(--line);padding:25px 3.7% 30px;display:flex;just
 :root[data-theme="dark"] .site-shell .switch-knob{background:#fff}
 :root[data-theme="dark"] .site-shell .topline{color:#aaa}
 :root[data-theme="dark"] .site-shell .dossier-card{box-shadow:12px 13px 0 #222}
+
+/* Keep dark mode strictly achromatic across every page element. */
+:root[data-theme="dark"] .site-shell *:not(img){background-color:#000!important;color:#fff!important;border-color:#444!important}
+:root[data-theme="dark"] .site-shell img{filter:grayscale(1)}
+:root[data-theme="dark"] .site-shell .switch-knob{background:#fff!important}
+:root[data-theme="dark"] .site-shell .switch-track:before{background:transparent!important;border-color:#777!important}
