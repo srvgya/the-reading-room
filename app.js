@@ -33,24 +33,13 @@ document.documentElement.dataset.theme=next;localStorage.setItem('trr-theme',nex
 }
 function home(){
 document.body.classList.add('immersive-home');
-view.innerHTML='<div class="rr-immersive"><section class="rr-entry" aria-label="The Reading Room entrance"><button class="rr-start" type="button" aria-label="Start"><span class="rr-art rr-start-art" aria-hidden="true"></span></button><button class="rr-theme" type="button">DARK</button></section><section class="rr-world" hidden><div class="rr-corner">THE READING ROOM<span>·</span></div><a class="rr-object rr-welcome" href="#/archive" aria-label="Welcome to my world"><span class="rr-art rr-welcome-art" aria-hidden="true"></span></a><a class="rr-object rr-memories" href="#/memories" aria-label="These memories make me smile"><span class="rr-art rr-memories-art" aria-hidden="true"></span></a><a class="rr-object rr-achievement" href="#/achievements" aria-label="Achievement made"><span class="rr-art rr-achievement-art" aria-hidden="true"></span></a><div class="rr-object rr-stars" role="img" aria-label="Hanging stars decoration"><span class="rr-art rr-stars-art" aria-hidden="true"></span></div><div class="rr-note">a little collection of everything</div><button class="rr-theme" type="button">DARK</button></section></div>';
+view.innerHTML='<div class="rr-immersive"><section class="rr-entry" aria-label="The Reading Room entrance"><button class="rr-start" type="button" aria-label="Start"><img src="/assets/start-button.webp" alt="Start"></button><button class="rr-theme" type="button">DARK</button></section><section class="rr-world" hidden><div class="rr-corner">THE READING ROOM</div><img class="rr-stars-art" src="/assets/stars.webp" alt="" aria-hidden="true"><nav class="rr-home-menu" aria-label="Explore The Reading Room"><a class="rr-home-link rr-welcome-link" href="#/archive"><img src="/assets/welcome.png" alt="Welcome to my world"></a><a class="rr-home-link rr-memories-link" href="#/memories"><img src="/assets/memories.webp" alt="These memories make me smile"></a><a class="rr-home-link rr-achievement-link" href="#/achievements"><img src="/assets/achievement.webp" alt="Achievement made"></a></nav><button class="rr-theme" type="button">DARK</button></section></div>';
 const entry=view.querySelector('.rr-entry'),world=view.querySelector('.rr-world');
 view.querySelectorAll('.rr-theme').forEach(b=>b.addEventListener('click',flipTheme));
 updateThemeLabels();
-view.querySelector('.rr-start').addEventListener('click',()=>{entry.classList.add('rr-leaving');window.setTimeout(()=>{entry.hidden=true;world.hidden=false;document.body.classList.add('rr-in-world');},280);});
-const saved=(()=>{try{return JSON.parse(localStorage.getItem('trr-world-layout')||'{}')}catch{return {}}})();
-const initial=[['rr-welcome','24%','31%'],['rr-memories','74%','46%'],['rr-achievement','47%','76%'],['rr-stars','52%','15%']];
-world.querySelectorAll('.rr-object').forEach(el=>{
-const cls=[...el.classList].find(c=>c.startsWith('rr-')&&c!=='rr-object');
-const pos=saved[cls];
-const fallback=initial.find(x=>x[0]===cls);
-el.style.left=pos?.left||fallback?.[1]||'50%';el.style.top=pos?.top||fallback?.[2]||'50%';
-let dragging=false,dx=0,dy=0,moved=false;
-el.addEventListener('pointerdown',e=>{if(e.button!==0)return;dragging=true;moved=false;const r=el.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;el.setPointerCapture(e.pointerId);el.classList.add('is-dragging');});
-el.addEventListener('pointermove',e=>{if(!dragging)return;const r=world.getBoundingClientRect();el.style.left=Math.max(4,Math.min(96,(e.clientX-r.left-dx)/r.width*100))+'%';el.style.top=Math.max(6,Math.min(94,(e.clientY-r.top-dy)/r.height*100))+'%';moved=true;});
-const finish=()=>{if(!dragging)return;dragging=false;el.classList.remove('is-dragging');if(moved){el.dataset.dragged='1';const layout={};world.querySelectorAll('.rr-object').forEach(o=>{const c=[...o.classList].find(k=>k.startsWith('rr-')&&k!=='rr-object');layout[c]={left:o.style.left,top:o.style.top};});localStorage.setItem('trr-world-layout',JSON.stringify(layout));window.setTimeout(()=>delete el.dataset.dragged,350);}};
-el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);
-el.addEventListener('click',e=>{if(el.dataset.dragged){e.preventDefault();delete el.dataset.dragged;}});
+view.querySelector('.rr-start').addEventListener('click',()=>{
+entry.classList.add('rr-leaving');
+window.setTimeout(()=>{entry.hidden=true;world.hidden=false;document.body.classList.add('rr-in-world');},220);
 });
 }
 
