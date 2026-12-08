@@ -24,7 +24,58 @@ return'<div class="post-list">'+items.map((p,i)=>'<article class="post-row"><spa
 }
 function shell(eyebrow,title,intro,content){return'<section class="archive-page"><div class="page-heading"><div class="page-code">'+esc(eyebrow)+'</div><h1>'+esc(title)+'<span>.</span></h1><p>'+esc(intro)+'</p><div class="heading-rule"><span>THE READING ROOM / INDEXED PAPERS</span><span>'+String(posts.length).padStart(3,'0')+' ENTRIES IN RECORD</span></div></div>'+content+'</section>';}
 function home(){
-view.innerHTML='<section class="home-page"><div class="pinboard" aria-label="Choose a section of The Reading Room"><div class="board-grain" aria-hidden="true"></div><a class="pin-item pin-ramblings" href="#/ramblings"><span class="pin-tack"></span><span class="pin-object-label">Ramblings</span><span class="pin-scribble" aria-hidden="true">✳</span></a><a class="pin-item pin-essays" href="#/personal-essays"><span class="pin-tack"></span><span class="pin-object-label">Personal Essays</span><span class="pin-object-sub" aria-hidden="true">PERSONAL PAPERS</span></a><a class="pin-item pin-books" href="#/books-reviewed"><span class="pin-tack"></span><svg class="shell-art" viewBox="0 0 180 150" aria-hidden="true"><defs><linearGradient id="shell-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c9"/><stop offset=".55" stop-color="#e6b77e"/><stop offset="1" stop-color="#c77d68"/></linearGradient></defs><path d="M90 137C45 137 13 109 17 76 21 39 53 13 90 12c37 1 69 27 73 64 4 33-28 61-73 61Z" fill="url(#shell-fill)" stroke="#9c694d" stroke-width="2"/><path d="M90 135 90 16M90 135 43 36M90 135 18 77M90 135 137 36M90 135 162 77M90 135 62 20M90 135 118 20" fill="none" stroke="#fff5dc" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg><span class="pin-object-label">Books Reviewed</span></a><a class="pin-item pin-collabs" href="#/collaborations"><span class="pin-tack"></span><span class="magnet-art" aria-hidden="true"></span><span class="pin-object-label">Collaborations</span></a><a class="pin-item pin-shelf" href="#/bookshelf"><span class="pin-tack"></span><span class="book-stack" aria-hidden="true"><i></i><i></i><i></i></span><span class="pin-object-label">Bookshelf</span></a><a class="pin-item pin-note" href="#/about"><span class="pin-tack"></span><span class="pin-object-label">About</span><span class="pin-object-sub" aria-hidden="true">THE READING ROOM</span></a><span class="board-sticker sticker-one" aria-hidden="true">✳</span><span class="board-sticker sticker-two" aria-hidden="true">✷</span><span class="board-thread" aria-hidden="true"></span></div></section>';
+const exhibits=[
+{id:'ramblings',title:'Ramblings',kicker:'FIELD NOTES / 01',kind:'paper',x:17,y:27,r:-4,preview:'Fragments, observations & unfinished thoughts.',body:'A cabinet for loose observations, passing preoccupations and ideas that have not yet found a home. The margins are part of the work.'},
+{id:'essays',title:'Personal Essays',kicker:'PERSONAL PAPERS / 02',kind:'canvas',x:48,y:22,r:2,preview:'Things remembered, reconsidered, lived.',body:'Longer reflections on memory, politics, culture and everyday life. Essays gathered as objects with a little room around them.'},
+{id:'books',title:'Books Reviewed',kicker:'READING ROOM / 03',kind:'book',x:79,y:31,r:4,preview:'Books to argue with. Books to keep.',body:'Reviews, reading notes and conversations with books. A record of what stayed, what resisted, and what deserved a second look.'},
+{id:'collabs',title:'Collaborations',kicker:'IN COMPANY / 04',kind:'photo',x:27,y:72,r:3,preview:'Ideas made with other people.',body:'Interviews, commissioned work, conversations and projects built in company. A collection of shared perspectives.'},
+{id:'shelf',title:'The Bookshelf',kicker:'OBJECTS & REFERENCES / 05',kind:'ticket',x:66,y:72,r:-3,preview:'A living register of books and references.',body:'A growing catalogue of books, passages, marginalia, records and things worth returning to.'},
+{id:'about',title:'About this place',kicker:'THE KEEPER / 00',kind:'note',x:88,y:77,r:2,preview:'A personal archive by Sarvagya.',body:'The Reading Room is my personal space for writing and collecting. I write about political life, books, culture and the things that make the world a little more legible.'}
+];
+let saved={};try{saved=JSON.parse(localStorage.getItem('trr-board-layout')||'{}')||{};}catch(e){}
+let custom=[];try{custom=JSON.parse(localStorage.getItem('trr-custom-notes')||'[]')||[];}catch(e){}
+const objectMarkup=(item,isCustom=false)=>{
+const compact=window.matchMedia('(max-width:760px)').matches;const mobilePositions={ramblings:{x:26,y:17},essays:{x:74,y:17},books:{x:26,y:49},collabs:{x:74,y:49},shelf:{x:26,y:81},about:{x:74,y:81}};const pos=saved[item.id]||(compact?{...item,...(mobilePositions[item.id]||{})}:item);
+return '<article class="museum-object object-'+esc(item.kind||'note')+(isCustom?' custom-object':'')+'" data-object-id="'+esc(item.id)+'" style="--x:'+pos.x+'%;--y:'+pos.y+'%;--rotation:'+(pos.r||0)+'deg">'+
+'<button class="object-grip" type="button" aria-label="Drag '+esc(item.title)+' to rearrange"><span>✣</span><span>HOLD & MOVE</span></button>'+
+'<div class="object-art" aria-hidden="true"><span class="art-mark"></span><span class="art-number">'+(isCustom?'NOTE':esc(item.kicker.split('/')[1]||'TRR'))+'</span></div>'+
+'<div class="object-copy"><div class="object-kicker">'+esc(item.kicker||'PERSONAL NOTE')+'</div><h2>'+esc(item.title)+'</h2><p class="object-preview handwriting">'+esc(item.preview||item.body)+'</p>'+
+'<div class="object-actions">'+(item.href?'<a href="'+esc(item.href)+'">EXPLORE ↗</a>':'')+'<button type="button" class="open-object" data-open-note="'+esc(item.id)+'">OPEN NOTE <span>↗</span></button></div></div><span class="object-pin" aria-hidden="true"></span></article>';
+};
+view.innerHTML='<section class="museum-home"><div class="museum-intro"><div><div class="museum-eyebrow"><span class="live-mark"></span> PRIVATE COLLECTION · NEW DELHI</div><h1>A room for<br><em>curious things.</em></h1><p class="museum-deck">Writing, books, references and things I keep coming back to.</p></div><div class="museum-side-note"><span>THE READING ROOM</span><p class="handwriting">“A personal archive is a portrait assembled over time.”</p><small>— A NOTE TO SELF</small></div></div>'+
+'<div class="gallery-heading"><div><span class="gallery-overline">EXHIBITION 001 / THE PERSONAL ARCHIVE</span><h2>The notice board</h2></div><div class="gallery-tools"><span class="drag-hint">DRAG THE OBJECTS · OPEN THE NOTES</span><button type="button" class="gallery-reset">RESET LAYOUT ↺</button><button type="button" class="add-note-trigger">＋ PIN A NOTE</button></div></div>'+
+'<div class="museum-wall" aria-label="Interactive notice board. Drag objects by their top handle, open notes, or add your own."><div class="wall-light wall-light-a"></div><div class="wall-light wall-light-b"></div><div class="wall-label">COLLECTION OF THOUGHTS <span>— 2026</span></div>'+exhibits.map(x=>objectMarkup({...x,href:x.id==='shelf'?'#/bookshelf':x.id==='about'?'#/about':'#/'+(x.id==='essays'?'personal-essays':x.id==='books'?'books-reviewed':x.id==='collabs'?'collaborations':x.id)})).join('')+custom.map(x=>objectMarkup(x,true)).join('')+'<div class="wall-caption">PLEASE TOUCH THE EXHIBITS <span>·</span> EVERYTHING IS A WORK IN PROGRESS</div></div>'+
+'<div class="museum-footnote"><span>AN ARCHIVE IN MOTION</span><span>MOVE THINGS AROUND. MAKE YOUR OWN ORDER.</span></div>'+
+'<div class="note-overlay" hidden><div class="note-backdrop" data-close-note></div><section class="note-detail" role="dialog" aria-modal="true" aria-labelledby="note-detail-title"><button class="note-close" type="button" data-close-note aria-label="Close note">×</button><div class="note-detail-kicker">THE READING ROOM / MARGINALIA</div><h2 id="note-detail-title"></h2><div class="note-detail-body handwriting"></div><div class="note-detail-footer">A NOTE FROM THE COLLECTION <span>✳</span></div></section></div>'+
+'<div class="note-editor-overlay" hidden><div class="note-backdrop" data-close-editor></div><form class="note-editor" aria-label="Create a personal note"><button class="note-close" type="button" data-close-editor aria-label="Close editor">×</button><div class="note-detail-kicker">ADD TO THE WALL / PERSONAL MARGINALIA</div><label>NOTE TITLE<input name="title" maxlength="54" required placeholder="A thought worth keeping"></label><label>YOUR NOTE<textarea name="body" maxlength="360" required rows="5" placeholder="Write something in your own words…"></textarea></label><div class="editor-actions"><span>Saved in this browser</span><button type="submit">PIN TO THE WALL ↗</button></div></form></div></section>';
+const wall=view.querySelector('.museum-wall'),overlay=view.querySelector('.note-overlay'),editor=view.querySelector('.note-editor-overlay');
+const allItems=[...exhibits,...custom];
+function persistLayout(){const next={};wall.querySelectorAll('.museum-object').forEach(el=>{next[el.dataset.objectId]={x:parseFloat(el.style.getPropertyValue('--x'))||parseFloat(getComputedStyle(el).getPropertyValue('--x'))||50,y:parseFloat(el.style.getPropertyValue('--y'))||50,r:parseFloat(el.style.getPropertyValue('--rotation'))||0};});localStorage.setItem('trr-board-layout',JSON.stringify(next));}
+let active=null,offset={x:0,y:0};
+wall.querySelectorAll('.museum-object').forEach(el=>{
+const grip=el.querySelector('.object-grip');
+grip.addEventListener('pointerdown',e=>{if(e.button!==0)return;active=el;const rect=wall.getBoundingClientRect(),box=el.getBoundingClientRect();offset.x=e.clientX-(box.left+box.width/2);offset.y=e.clientY-(box.top+box.height/2);el.classList.add('is-dragging');grip.setPointerCapture?.(e.pointerId);e.preventDefault();});
+grip.addEventListener('pointermove',e=>{if(active!==el)return;const rect=wall.getBoundingClientRect();const x=Math.max(8,Math.min(92,((e.clientX-offset.x-rect.left)/rect.width)*100));const y=Math.max(12,Math.min(88,((e.clientY-offset.y-rect.top)/rect.height)*100));el.style.setProperty('--x',x+'%');el.style.setProperty('--y',y+'%');});
+const finish=()=>{if(active===el){el.classList.remove('is-dragging');active=null;persistLayout();}};
+grip.addEventListener('pointerup',finish);grip.addEventListener('pointercancel',finish);
+});
+wall.addEventListener('click',e=>{
+const rotate=e.target.closest('.object-rotate');
+if(rotate){const el=rotate.closest('.museum-object'),r=(parseFloat(el.style.getPropertyValue('--rotation'))||0)+12;el.style.setProperty('--rotation',r+'deg');persistLayout();return;}
+const open=e.target.closest('[data-open-note]');if(!open)return;
+const item=allItems.find(x=>x.id===open.dataset.openNote);if(!item)return;
+view.querySelector('#note-detail-title').textContent=item.title;view.querySelector('.note-detail-body').textContent=item.body||item.preview;overlay.hidden=false;
+});
+wall.querySelectorAll('.museum-object').forEach(el=>{const grip=el.querySelector('.object-grip');const rotate=document.createElement('button');rotate.type='button';rotate.className='object-rotate';rotate.textContent='↻';rotate.setAttribute('aria-label','Rotate object');el.appendChild(rotate);});
+view.querySelector('.gallery-reset').addEventListener('click',()=>{localStorage.removeItem('trr-board-layout');home();});
+view.querySelectorAll('[data-close-note]').forEach(x=>x.addEventListener('click',()=>overlay.hidden=true));
+view.querySelector('.add-note-trigger').addEventListener('click',()=>{editor.hidden=false;editor.querySelector('input').focus();});
+view.querySelectorAll('[data-close-editor]').forEach(x=>x.addEventListener('click',()=>editor.hidden=true));
+view.querySelector('.note-editor').addEventListener('submit',e=>{
+e.preventDefault();const fd=new FormData(e.currentTarget),title=String(fd.get('title')||'').trim(),body=String(fd.get('body')||'').trim();if(!title||!body)return;
+const id='note-'+Date.now(),note={id,title,body,preview:body,kicker:'PERSONAL MARGINALIA',kind:'note',x:50,y:88,r:0};
+custom.push(note);localStorage.setItem('trr-custom-notes',JSON.stringify(custom));persistLayout();home();
+});
 }
 function bookshelf(){
 const books=[['The Human Condition','Hannah Arendt','POLITICAL THEORY'],['Ways of Seeing','John Berger','ART & CULTURE'],['The Argumentative Indian','Amartya Sen','INDIA & IDEAS'],['The Fire Next Time','James Baldwin','ESSAYS']];
@@ -66,7 +117,7 @@ feedError=last;status.classList.add('error');status.querySelector('.status-text'
 }
 if(toggle)toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
 const savedTheme=localStorage.getItem('trr-theme');
-if(savedTheme==='dark')document.documentElement.dataset.theme='dark';
+document.documentElement.dataset.theme=savedTheme==='light'?'light':'dark';
 function syncThemeButton(){if(!themeToggle)return;const dark=document.documentElement.dataset.theme==='dark';themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');themeToggle.querySelector('.theme-label').textContent=dark?'LIGHT':'DARK';}
 syncThemeButton();
 if(themeToggle)themeToggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme==='dark';if(dark)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme='dark';localStorage.setItem('trr-theme',dark?'light':'dark');syncThemeButton();});
