@@ -1040,3 +1040,147 @@ body.immersive-home, body.immersive-home * { cursor:url('/assets/pixel-cursor.pn
 .rr-entry .rr-theme,.rr-world .rr-theme { position:absolute!important;top:24px!important;right:clamp(18px,3vw,42px)!important;width:auto!important;min-width:64px!important;height:auto!important;border-radius:0!important;background:transparent!important; }
 :root[data-theme="dark"] .rr-start img,:root[data-theme="dark"] .rr-home-link img,:root[data-theme="dark"] .rr-stars-art { filter:invert(1)!important; mix-blend-mode:screen!important; }
 @media(max-width:600px){.rr-start{width:92vw!important;height:clamp(110px,30vw,170px)!important}.rr-world{padding:86px 14px 22px!important}.rr-home-menu{width:94vw!important;gap:clamp(12px,2vh,18px)!important}.rr-welcome-link img{width:92%!important}.rr-memories-link img,.rr-achievement-link img{width:100%!important}}
+
+
+/* === Reading Room: final homepage composition === */
+body.immersive-home, body.immersive-home * {
+  cursor: url('/assets/pixel-cursor-48.webp') 4 4, auto !important;
+}
+.rr-immersive { background:var(--paper) !important; }
+.rr-entry, .rr-world {
+  background:var(--paper) !important;
+  isolation:isolate;
+}
+/* Start: the button artwork itself, without a white image-card around it. */
+.rr-start {
+  width:min(760px,78vw) !important;
+  height:auto !important;
+  aspect-ratio:696 / 194 !important;
+  overflow:visible !important;
+  background:transparent !important;
+  border:0 !important;
+  padding:0 !important;
+  box-shadow:none !important;
+  filter:none !important;
+}
+.rr-start img {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  background:transparent !important;
+  mix-blend-mode:multiply !important;
+  image-rendering:pixelated !important;
+}
+/* A properly sized, balanced single column after Start. */
+.rr-world {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:76px 24px 34px !important;
+}
+.rr-home-menu {
+  position:relative !important;
+  width:min(680px,74vw) !important;
+  max-height:calc(100vh - 120px) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:clamp(14px,2.4vh,24px) !important;
+  overflow:visible !important;
+}
+.rr-home-link {
+  display:flex !important;
+  flex:0 0 auto !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+.rr-home-link img {
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  background:transparent !important;
+  mix-blend-mode:multiply !important;
+  filter:none !important;
+}
+.rr-welcome-link img { width:min(100%,560px) !important; }
+.rr-memories-link img { width:min(100%,620px) !important; }
+.rr-achievement-link img { width:min(100%,660px) !important; }
+.rr-home-link:hover { transform:scale(1.025) !important; }
+.rr-stars-art {
+  position:absolute !important;
+  top:9vh !important;
+  right:3vw !important;
+  width:clamp(100px,12vw,160px) !important;
+  height:auto !important;
+  max-height:25vh !important;
+  object-fit:contain !important;
+  background:transparent !important;
+  mix-blend-mode:multiply !important;
+  pointer-events:none !important;
+}
+/* Old-fashioned manual flip switch for light/dark. */
+.rr-theme {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:9px !important;
+  min-width:112px !important;
+  height:38px !important;
+  padding:4px 10px !important;
+  border:1px solid currentColor !important;
+  border-radius:3px !important;
+  background:transparent !important;
+  color:var(--ink) !important;
+  font:10px var(--mono) !important;
+  letter-spacing:.12em !important;
+  box-shadow:inset 0 0 0 2px color-mix(in srgb,currentColor 12%,transparent) !important;
+  cursor:url('/assets/pixel-cursor-48.webp') 4 4, auto !important;
+}
+.rr-theme::before {
+  content:"";
+  display:block;
+  width:24px;
+  height:14px;
+  border:1px solid currentColor;
+  border-radius:2px;
+  background:linear-gradient(90deg,currentColor 0 48%,transparent 48% 100%);
+  transform:rotate(-18deg);
+  transition:transform .2s ease,background .2s ease;
+}
+:root[data-theme="dark"] .rr-theme::before {
+  background:linear-gradient(90deg,transparent 0 52%,currentColor 52% 100%);
+  transform:rotate(18deg);
+}
+:root[data-theme="dark"] .rr-entry,
+:root[data-theme="dark"] .rr-world { background:#101116 !important; }
+:root[data-theme="dark"] .rr-start img,
+:root[data-theme="dark"] .rr-home-link img,
+:root[data-theme="dark"] .rr-stars-art {
+  filter:invert(1) !important;
+  mix-blend-mode:screen !important;
+}
+@media(max-width:760px) {
+  .rr-start { width:min(88vw,650px) !important; }
+  .rr-home-menu { width:min(88vw,560px) !important; gap:clamp(12px,2vh,18px) !important; }
+  .rr-welcome-link img { width:96% !important; }
+  .rr-memories-link img { width:100% !important; }
+  .rr-achievement-link img { width:100% !important; }
+  .rr-stars-art { width:86px !important; top:9vh !important; right:4vw !important; }
+}
+@media(max-height:650px) {
+  .rr-home-menu { gap:8px !important; }
+  .rr-home-link img { max-height:20vh !important; }
+}
