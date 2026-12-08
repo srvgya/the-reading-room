@@ -102,7 +102,7 @@ feedError=last;status.classList.add('error');status.querySelector('.status-text'
 }
 if(toggle)toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
 const savedTheme=localStorage.getItem('trr-theme');
-document.documentElement.dataset.theme=savedTheme==='light'?'light':'dark';
+document.documentElement.dataset.theme=savedTheme==='dark'?'dark':'light';
 document.addEventListener('click',e=>{const t=e.target.closest('[data-rr-theme]');if(!t)return;const light=document.documentElement.dataset.theme==='light';document.documentElement.dataset.theme=light?'dark':'light';localStorage.setItem('trr-theme',light?'dark':'light');});
 function syncThemeButton(){if(!themeToggle)return;const dark=document.documentElement.dataset.theme==='dark';themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');themeToggle.querySelector('.theme-label').textContent=dark?'LIGHT':'DARK';}
 syncThemeButton();
