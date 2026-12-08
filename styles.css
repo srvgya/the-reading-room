@@ -786,9 +786,7 @@ body{background:var(--paper);color:var(--ink)}
 .about-seal small{background:var(--paper)}
 .signature{color:var(--accent)}
 .mini-spine{background:#33477f}.spine-1{background:#9b6b75}.spine-2{background:#566c9d}.spine-3{background:#777b8c}
-body.immersive-home{cursor:url('/assets/pixel-cursor-48.png') 3 3,auto}
-body.immersive-home *,body.rr-interior *{cursor:url('/assets/pixel-cursor-48.png') 3 3,auto}
-body.immersive-home a,body.immersive-home button,body.rr-interior a,body.rr-interior button{cursor:url('/assets/pixel-cursor-48.png') 3 3,auto}
+body.immersive-home,body.immersive-home *,body.rr-interior,body.rr-interior *{cursor:url('/assets/pixel-cursor-48.png') 3 3,auto}
 .rr-immersive{position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--paper);color:var(--ink)}
 .rr-entry,.rr-world{position:absolute;inset:0;background:var(--paper);color:var(--ink);overflow:hidden}
 .rr-entry{z-index:2;display:grid;place-items:center;transition:opacity .28s ease}
@@ -837,3 +835,12 @@ body.immersive-home a,body.immersive-home button,body.rr-interior a,body.rr-inte
 .achievement-feature p{max-width:680px;margin:0;color:var(--muted);font:15px/1.7 var(--serif)}
 .achievement-footnote{font:9px var(--mono);letter-spacing:.15em;color:var(--soft);padding:8px 0 40px}
 @media(max-width:600px){.achievement-feature{grid-template-columns:68px 1fr;gap:12px}.achievement-feature p{font-size:14px}}
+
+/* Artwork-safe fallbacks: keep the entrance usable if a decorative asset is unavailable. */
+.rr-start{font-size:0}
+.rr-start-art{background-image:url('/assets/readingroom-artwork.webp');background-size:200% 300%;background-position:0 100%;background-repeat:no-repeat}
+.rr-welcome-art{background-position:0 0}
+.rr-memories-art{background-position:100% 0}
+.rr-achievement-art{background-position:0 50%}
+.rr-stars-art{background-position:100% 50%}
+.rr-art{background-color:transparent}
