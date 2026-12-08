@@ -786,15 +786,13 @@ body{background:var(--paper);color:var(--ink)}
 .about-seal small{background:var(--paper)}
 .signature{color:var(--accent)}
 .mini-spine{background:#33477f}.spine-1{background:#9b6b75}.spine-2{background:#566c9d}.spine-3{background:#777b8c}
-body.immersive-home{cursor:url('/assets/pixel-cursor-48.png') 3 3,auto}
-body.immersive-home *,body.rr-interior *{cursor:url('/assets/pixel-cursor-48.png') 3 3,auto}
-body.immersive-home a,body.immersive-home button,body.rr-interior a,body.rr-interior button{cursor:url('/assets/pixel-cursor-48.png') 3 3,auto}
+body.immersive-home,body.immersive-home *,body.rr-interior,body.rr-interior *{cursor:url('/assets/pixel-cursor-48.webp') 3 3,auto}
 .rr-immersive{position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--paper);color:var(--ink)}
 .rr-entry,.rr-world{position:absolute;inset:0;background:var(--paper);color:var(--ink);overflow:hidden}
 .rr-entry{z-index:2;display:grid;place-items:center;transition:opacity .28s ease}
 .rr-entry.rr-leaving{opacity:0;pointer-events:none}
 .rr-entry[hidden],.rr-world[hidden]{display:none}
-.rr-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(250px,25vw,340px);aspect-ratio:1.5;border:0;background:transparent;padding:0;cursor:pointer;transition:transform .18s ease;filter:drop-shadow(0 8px 7px #00000012)}
+.rr-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(250px,25vw,340px);aspect-ratio:1;border:0;background:transparent;padding:0;cursor:pointer;transition:transform .18s ease;filter:drop-shadow(0 8px 7px #00000012)}
 .rr-start:hover{transform:translate(-50%,-50%) scale(1.07)}
 .rr-start:active{transform:translate(-50%,-50%) scale(.97)}
 .rr-art{display:block;width:100%;height:100%;background-image:url('/assets/readingroom-artwork.webp');background-repeat:no-repeat;background-size:200% 300%;image-rendering:auto}
@@ -803,7 +801,7 @@ body.immersive-home a,body.immersive-home button,body.rr-interior a,body.rr-inte
 .rr-world{z-index:1}
 .rr-corner{position:absolute;left:clamp(18px,3vw,42px);top:clamp(20px,3vh,34px);font:10px var(--mono);letter-spacing:.16em;color:var(--ink);z-index:4}
 .rr-corner span{padding:0 8px;color:var(--accent)}
-.rr-object{position:absolute;display:block;width:clamp(300px,34vw,500px);aspect-ratio:1.5;transform:translate(-50%,-50%);touch-action:none;user-select:none;cursor:grab;z-index:2;transition:filter .22s,scale .22s;filter:drop-shadow(0 10px 9px #00000012)}
+.rr-object{position:absolute;display:block;width:clamp(300px,34vw,500px);aspect-ratio:1;transform:translate(-50%,-50%);touch-action:none;user-select:none;cursor:grab;z-index:2;transition:filter .22s,scale .22s;filter:drop-shadow(0 10px 9px #00000012)}
 .rr-object:hover{scale:1.055;z-index:5;filter:drop-shadow(0 18px 14px #00000022)}
 .rr-object.is-dragging{cursor:grabbing;z-index:12;scale:1.07;filter:drop-shadow(0 20px 16px #0000002b)}
 .rr-welcome{left:24%;top:31%}.rr-welcome-art{background-position:0 0}
@@ -837,3 +835,16 @@ body.immersive-home a,body.immersive-home button,body.rr-interior a,body.rr-inte
 .achievement-feature p{max-width:680px;margin:0;color:var(--muted);font:15px/1.7 var(--serif)}
 .achievement-footnote{font:9px var(--mono);letter-spacing:.15em;color:var(--soft);padding:8px 0 40px}
 @media(max-width:600px){.achievement-feature{grid-template-columns:68px 1fr;gap:12px}.achievement-feature p{font-size:14px}}
+
+/* Artwork-safe fallbacks: keep the entrance usable if a decorative asset is unavailable. */
+.rr-start{font-size:0}
+.rr-start-art{background-image:url('/assets/readingroom-artwork.webp');background-size:200% 300%;background-position:0 100%;background-repeat:no-repeat}
+.rr-welcome-art{background-position:0 0}
+.rr-memories-art{background-position:100% 0}
+.rr-achievement-art{background-position:0 50%}
+.rr-stars-art{background-position:100% 50%}
+.rr-art{background-color:transparent}
+
+/* Keep the source artwork's original proportions inside square sprite cells. */
+.rr-start{aspect-ratio:1}
+.rr-object{aspect-ratio:1}
