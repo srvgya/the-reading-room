@@ -54,7 +54,7 @@ function persistLayout(){const next={};wall.querySelectorAll('.museum-object').f
 let active=null,offset={x:0,y:0};
 wall.querySelectorAll('.museum-object').forEach(el=>{
 const grip=el.querySelector('.object-grip');
-grip.addEventListener('pointerdown',e=>{if(e.button!==0)return;active=el;const rect=wall.getBoundingClientRect(),box=el.getBoundingClientRect();offset.x=e.clientX-(box.left+box.width/2);offset.y=e.clientY-(box.top+box.height/2);el.classList.add('is-dragging');el.setPointerCapture?.(e.pointerId);e.preventDefault();});
+grip.addEventListener('pointerdown',e=>{if(e.button!==0)return;active=el;const rect=wall.getBoundingClientRect(),box=el.getBoundingClientRect();offset.x=e.clientX-(box.left+box.width/2);offset.y=e.clientY-(box.top+box.height/2);el.classList.add('is-dragging');grip.setPointerCapture?.(e.pointerId);e.preventDefault();});
 grip.addEventListener('pointermove',e=>{if(active!==el)return;const rect=wall.getBoundingClientRect();const x=Math.max(8,Math.min(92,((e.clientX-offset.x-rect.left)/rect.width)*100));const y=Math.max(12,Math.min(88,((e.clientY-offset.y-rect.top)/rect.height)*100));el.style.setProperty('--x',x+'%');el.style.setProperty('--y',y+'%');});
 const finish=()=>{if(active===el){el.classList.remove('is-dragging');active=null;persistLayout();}};
 grip.addEventListener('pointerup',finish);grip.addEventListener('pointercancel',finish);
@@ -73,7 +73,7 @@ view.querySelector('.add-note-trigger').addEventListener('click',()=>{editor.hid
 view.querySelectorAll('[data-close-editor]').forEach(x=>x.addEventListener('click',()=>editor.hidden=true));
 view.querySelector('.note-editor').addEventListener('submit',e=>{
 e.preventDefault();const fd=new FormData(e.currentTarget),title=String(fd.get('title')||'').trim(),body=String(fd.get('body')||'').trim();if(!title||!body)return;
-const id='note-'+Date.now(),note={id,title,body,preview:body,kicker:'PERSONAL MARGINALIA',kind:'note',x:50+Math.random()*10-5,y:48+Math.random()*10-5,r:Math.round(Math.random()*8-4)};
+const id='note-'+Date.now(),note={id,title,body,preview:body,kicker:'PERSONAL MARGINALIA',kind:'note',x:50,y:88,r:0};
 custom.push(note);localStorage.setItem('trr-custom-notes',JSON.stringify(custom));persistLayout();home();
 });
 }
