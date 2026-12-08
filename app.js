@@ -23,23 +23,34 @@ if(!items.length)return'<div class="empty-state"><p>'+(feedError?'The archive is
 return'<div class="post-list">'+items.map((p,i)=>'<article class="post-row"><span class="post-index">'+String(i+1).padStart(2,'0')+'</span><div class="post-details"><div class="post-meta"><span>'+esc(dateLabel(p.date))+'</span><span>'+esc((p.categories||[p.category||''])[0]||'ENTRY')+'</span></div><h2><a href="'+esc(localUrl(p))+'">'+esc(p.title)+'</a></h2><p>'+esc(p.excerpt||'')+'</p><a class="read-link" href="'+esc(localUrl(p))+'">READ ENTRY <b>↗</b></a></div></article>').join('')+'</div>';
 }
 function shell(eyebrow,title,intro,content){return'<section class="archive-page"><div class="page-heading"><div class="page-code">'+esc(eyebrow)+'</div><h1>'+esc(title)+'<span>.</span></h1><p>'+esc(intro)+'</p><div class="heading-rule"><span>THE READING ROOM / INDEXED PAPERS</span><span>'+String(posts.length).padStart(3,'0')+' ENTRIES IN RECORD</span></div></div>'+content+'</section>';}
+function updateThemeLabels(){
+const dark=document.documentElement.dataset.theme==='dark';
+document.querySelectorAll('.rr-theme').forEach(b=>{b.textContent=dark?'LIGHT':'DARK';b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');b.setAttribute('aria-pressed',String(dark));});
+}
+function flipTheme(){
+const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+document.documentElement.dataset.theme=next;localStorage.setItem('trr-theme',next);syncThemeButton();updateThemeLabels();
+}
 function home(){
 document.body.classList.add('immersive-home');
-view.innerHTML='<section class="rr-entry" aria-label="The Reading Room entrance"><div class="rr-entry-center"><button class="rr-start" type="button" aria-label="Start"><span>START</span></button></div></section><section class="rr-world" hidden><div class="rr-corner">THE READING ROOM<span>·</span></div><button class="rr-theme" type="button" aria-label="Switch colour theme">◐</button><div class="rr-stars" aria-hidden="true"></div><a class="rr-object rr-welcome" href="#/archive" aria-label="Welcome to my world"><span>WELCOME TO MY WORLD :)</span></a><a class="rr-object rr-memories" href="#/memories" aria-label="These memories make me smile"><span>THESE<br><b>MEMORIES</b><br>MAKE ME SMILE</span></a><a class="rr-object rr-achievement" href="#/achievements" aria-label="Achievement made"><span>✦ Achievement Made!<br><small>The End?</small></span></a><div class="rr-note">a little collection of everything</div></section>';
+view.innerHTML='<div class="rr-immersive"><section class="rr-entry" aria-label="The Reading Room entrance"><button class="rr-start" type="button" aria-label="Start"><span class="rr-art rr-start-art" aria-hidden="true"></span></button><button class="rr-theme" type="button">DARK</button></section><section class="rr-world" hidden><div class="rr-corner">THE READING ROOM<span>·</span></div><a class="rr-object rr-welcome" href="#/archive" aria-label="Welcome to my world"><span class="rr-art rr-welcome-art" aria-hidden="true"></span></a><a class="rr-object rr-memories" href="#/memories" aria-label="These memories make me smile"><span class="rr-art rr-memories-art" aria-hidden="true"></span></a><a class="rr-object rr-achievement" href="#/achievements" aria-label="Achievement made"><span class="rr-art rr-achievement-art" aria-hidden="true"></span></a><div class="rr-object rr-stars" role="img" aria-label="Hanging stars decoration"><span class="rr-art rr-stars-art" aria-hidden="true"></span></div><div class="rr-note">a little collection of everything</div><button class="rr-theme" type="button">DARK</button></section></div>';
 const entry=view.querySelector('.rr-entry'),world=view.querySelector('.rr-world');
-const startButton=view.querySelector('.rr-start');
-startButton.addEventListener('click',()=>{entry.classList.add('rr-leaving');setTimeout(()=>{entry.hidden=true;world.hidden=false;document.body.classList.add('rr-in-world');},320);});
-const theme=view.querySelector('.rr-theme');
-theme.addEventListener('click',()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem('trr-theme',document.documentElement.dataset.theme);});
-const positions=new Map();
-world.querySelectorAll('.rr-object').forEach((el,i)=>{
-const initial=[['22%','32%'],['70%','45%'],['48%','76%']][i];
-el.style.left=initial[0];el.style.top=initial[1];
+view.querySelectorAll('.rr-theme').forEach(b=>b.addEventListener('click',flipTheme));
+updateThemeLabels();
+view.querySelector('.rr-start').addEventListener('click',()=>{entry.classList.add('rr-leaving');window.setTimeout(()=>{entry.hidden=true;world.hidden=false;document.body.classList.add('rr-in-world');},280);});
+const saved=(()=>{try{return JSON.parse(localStorage.getItem('trr-world-layout')||'{}')}catch{return {}}})();
+const initial=[['rr-welcome','24%','31%'],['rr-memories','74%','46%'],['rr-achievement','47%','76%'],['rr-stars','52%','15%']];
+world.querySelectorAll('.rr-object').forEach(el=>{
+const cls=[...el.classList].find(c=>c.startsWith('rr-')&&c!=='rr-object');
+const pos=saved[cls];
+const fallback=initial.find(x=>x[0]===cls);
+el.style.left=pos?.left||fallback?.[1]||'50%';el.style.top=pos?.top||fallback?.[2]||'50%';
 let dragging=false,dx=0,dy=0,moved=false;
 el.addEventListener('pointerdown',e=>{if(e.button!==0)return;dragging=true;moved=false;const r=el.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;el.setPointerCapture(e.pointerId);el.classList.add('is-dragging');});
-el.addEventListener('pointermove',e=>{if(!dragging)return;const r=world.getBoundingClientRect();el.style.left=Math.max(0,Math.min(100,(e.clientX-r.left-dx)/r.width*100))+'%';el.style.top=Math.max(0,Math.min(100,(e.clientY-r.top-dy)/r.height*100))+'%';moved=true;});
-const finish=()=>{dragging=false;el.classList.remove('is-dragging');if(moved){el.dataset.dragged='1';setTimeout(()=>delete el.dataset.dragged,250);}};
-el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);el.addEventListener('click',e=>{if(el.dataset.dragged){e.preventDefault();delete el.dataset.dragged;}});
+el.addEventListener('pointermove',e=>{if(!dragging)return;const r=world.getBoundingClientRect();el.style.left=Math.max(4,Math.min(96,(e.clientX-r.left-dx)/r.width*100))+'%';el.style.top=Math.max(6,Math.min(94,(e.clientY-r.top-dy)/r.height*100))+'%';moved=true;});
+const finish=()=>{if(!dragging)return;dragging=false;el.classList.remove('is-dragging');if(moved){el.dataset.dragged='1';const layout={};world.querySelectorAll('.rr-object').forEach(o=>{const c=[...o.classList].find(k=>k.startsWith('rr-')&&k!=='rr-object');layout[c]={left:o.style.left,top:o.style.top};});localStorage.setItem('trr-world-layout',JSON.stringify(layout));window.setTimeout(()=>delete el.dataset.dragged,350);}};
+el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);
+el.addEventListener('click',e=>{if(el.dataset.dragged){e.preventDefault();delete el.dataset.dragged;}});
 });
 }
 
@@ -65,9 +76,15 @@ view.innerHTML='<section class="reader-page"><div class="reader-toolbar"><a clas
 document.title=p.title+' — The Reading Room';
 }
 function route(){
-document.body.classList.remove('immersive-home','rr-in-world');
+document.body.classList.remove('immersive-home','rr-in-world','rr-interior');
 const h=window.location.hash.replace(/^#\/?/,'');const m=h.match(/^read\/(.+)$/);
 if(m)article(decodeURIComponent(m[1]));else if(h==='bookshelf')view.innerHTML=bookshelf();else if(h==='archive')view.innerHTML=shell('THE COLLECTION','The Archive','Writing, reading and ideas collected here.','<div class="post-list"><a href="#/ramblings">Ramblings ↗</a><a href="#/personal-essays">Personal Essays ↗</a><a href="#/books-reviewed">Books Reviewed ↗</a><a href="#/collaborations">Collaborations ↗</a><a href="#/bookshelf">The Bookshelf ↗</a></div>');else if(h==='memories')view.innerHTML=shell('PERSONAL COLLECTION','These memories make me smile','A gallery of moments, places and people.','<p class="empty-state">Photographs will be added here.</p>');else if(h==='achievements')view.innerHTML=shell('PERSONAL RECORD','Achievements','A record of milestones and things worth celebrating.','<p class="empty-state">Achievements will be added here.</p>');else if(h==='about')view.innerHTML=about();else if(sections[h]){const s=sections[h];view.innerHTML=shell(s.eyebrow,s.title,s.intro,cards(posts.filter(p=>categoryFor(p)===h)));}else home();
+if(!document.body.classList.contains('immersive-home')){
+document.body.classList.add('rr-interior');
+const bar=document.createElement('div');bar.className='rr-interior-bar';
+bar.innerHTML='<a class="rr-interior-brand" href="#/home">THE READING ROOM</a><div class="rr-interior-actions"><a href="#/archive">COLLECTIONS ↗</a><button class="rr-theme" type="button">DARK</button></div>';
+view.prepend(bar);bar.querySelector('.rr-theme').addEventListener('click',flipTheme);updateThemeLabels();
+}
 if(menu)menu.classList.remove('open');if(toggle)toggle.setAttribute('aria-expanded','false');
 document.querySelectorAll('.main-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#/'+h));
 if(!m)document.title='The Reading Room — Sarvagya';window.scrollTo({top:0,behavior:'instant'});
@@ -84,9 +101,9 @@ feedError=last;status.classList.add('error');status.querySelector('.status-text'
 }
 if(toggle)toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
 const savedTheme=localStorage.getItem('trr-theme');
-document.documentElement.dataset.theme=savedTheme==='light'?'light':'dark';
+document.documentElement.dataset.theme=savedTheme==='dark'?'dark':'light';
 function syncThemeButton(){if(!themeToggle)return;const dark=document.documentElement.dataset.theme==='dark';themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');themeToggle.querySelector('.theme-label').textContent=dark?'LIGHT':'DARK';}
-syncThemeButton();
-if(themeToggle)themeToggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme==='dark';if(dark)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme='dark';localStorage.setItem('trr-theme',dark?'light':'dark');syncThemeButton();});
+syncThemeButton();updateThemeLabels();
+if(themeToggle)themeToggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=dark?'light':'dark';localStorage.setItem('trr-theme',dark?'light':'dark');syncThemeButton();updateThemeLabels();});
 window.addEventListener('hashchange',route);if(!window.location.hash)window.location.hash='/home';route();loadFeed();window.setInterval(loadFeed,5*60*1000);
 })();
