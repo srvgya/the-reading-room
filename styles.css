@@ -715,3 +715,37 @@ footer{margin-top:0;background:#0a0a09;color:#eee9df;border:0;border-top:1px sol
  .mw-footer{flex-wrap:wrap;font-size:7px}.mw-footer span{width:100%;line-height:1.5}
 }
 @media(prefers-reduced-motion:reduce){.mw-sticker,.mw-paper,.mw-toast{transition:none}}
+
+/* Immersive entrance and object-led home */
+body.immersive-home{background:#fff;cursor:url('/assets/pixel-cursor.webp') 2 2,auto}
+body.immersive-home .site-shell>.topline,body.immersive-home .masthead,body.immersive-home .access-strip,body.immersive-home footer{display:none!important}
+body.immersive-home .site-shell{max-width:none;width:100%;padding:0;margin:0}
+body.immersive-home #view{min-height:100vh;margin:0;padding:0}
+.rr-entry,.rr-world{position:fixed;inset:0;background:#fff;color:#111;overflow:hidden}
+.rr-entry{z-index:1000;display:grid;place-items:center;transition:opacity .32s}
+.rr-entry.rr-leaving{opacity:0;pointer-events:none}
+.rr-entry[hidden],.rr-world[hidden]{display:none}
+.rr-start{width:min(230px,58vw);aspect-ratio:3.25/1;border:3px solid #111;background:#d8d8d8;box-shadow:inset 0 0 0 5px #fff,7px 7px 0 #777;border-radius:0;color:#111;font:22px 'DM Mono',monospace;letter-spacing:.08em;cursor:pointer;image-rendering:pixelated;transition:transform .12s,box-shadow .12s}
+.rr-start:hover{transform:translate(3px,3px);box-shadow:4px 4px 0 #777}
+.rr-start:active{transform:translate(7px,7px);box-shadow:none}
+.rr-world{z-index:10;background:#fff;isolation:isolate}
+.rr-corner{position:absolute;left:26px;top:22px;font:11px 'DM Mono',monospace;letter-spacing:.14em}
+.rr-corner span{padding:0 8px;color:#9b5361}
+.rr-theme{position:absolute;right:26px;top:20px;border:1px solid #aaa;background:transparent;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+.rr-object{position:absolute;display:grid;place-items:center;text-decoration:none;touch-action:none;user-select:none;cursor:grab;transform:translate(-50%,-50%);transition:filter .2s,scale .2s;filter:drop-shadow(3px 5px 0 #0002)}
+.rr-object:hover{scale:1.06;z-index:5;filter:drop-shadow(7px 10px 4px #0003)}
+.rr-object.is-dragging{cursor:grabbing;z-index:20;scale:1.08}
+.rr-welcome{width:min(45vw,560px);min-width:280px;min-height:100px;padding:26px 32px;background:#fff;border:4px solid #111;clip-path:polygon(0 0,100% 0,100% 78%,30% 78%,25% 100%,24% 78%,0 78%);font:clamp(14px,2vw,25px) 'DM Mono',monospace;letter-spacing:.02em;color:#111;text-align:center}
+.rr-memories{width:min(42vw,500px);min-width:270px;min-height:170px;padding:24px;background:#eee7d8;border:7px double #956b6a;border-radius:16px;color:#834d50;text-align:center;transform:translate(-50%,-50%) rotate(-5deg);font:clamp(14px,2vw,23px Georgia,serif);letter-spacing:.12em}
+.rr-memories b{font-size:1.8em;letter-spacing:.04em}
+.rr-achievement{width:min(42vw,500px);min-width:270px;padding:20px 26px;background:#222b26;border:5px solid #111;border-radius:12px;color:#e5f04c;font:clamp(14px,1.8vw,22px) 'DM Mono',monospace}
+.rr-achievement small{color:#fff;font-size:.85em}
+.rr-note{position:absolute;right:6vw;bottom:7vh;color:#777;font:italic 19px 'Caveat',cursive;transform:rotate(-5deg)}
+.rr-stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#27305f 0 4px,transparent 5px);background-size:190px 180px;opacity:.18}
+:root[data-theme="dark"] .rr-entry,:root[data-theme="dark"] .rr-world{background:#101113;color:#f3f0e8}
+:root[data-theme="dark"] .rr-start{background:#27292d;color:#f3f0e8;border-color:#f3f0e8;box-shadow:inset 0 0 0 5px #101113,7px 7px 0 #777}
+:root[data-theme="dark"] .rr-welcome{background:#17191d;color:#f4f0e8;border-color:#f4f0e8}
+:root[data-theme="dark"] .rr-memories{background:#292325;color:#e9b6b5;border-color:#a46d72}
+:root[data-theme="dark"] .rr-achievement{background:#090c0a;border-color:#c7c7c7}
+:root[data-theme="dark"] .rr-theme{color:#fff;border-color:#777}
+@media(max-width:700px){.rr-corner{left:16px;top:16px;font-size:9px}.rr-theme{right:14px;top:12px}.rr-welcome{min-width:230px;width:78vw}.rr-memories{min-width:230px;width:74vw}.rr-achievement{min-width:230px;width:76vw}.rr-note{right:8vw;bottom:5vh}}
