@@ -1,0 +1,38 @@
+name: Deploy The Reading Room to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare static site and refresh Substack feed
+        run: |
+          mkdir -p _site
+          cp index.html app.js styles.css *.webp _site/
+          cp -r assets _site/assets
+          curl -L --fail --silent --show-error "https://sarvagyaa.substack.com/feed?max=1000" -o feed.xml
+          node -e "const fs=require('fs');const x=fs.readFileSync('feed.xml','utf8');const blocks=[...x.matchAll(/<item(?:\\s[^>]*)?>([\\s\\S]*?)<\\/item>/gi)].map(m=>m[1]);const dec=s=>s.replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g,'$1').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\\\"').replace(/&#39;/g,\"'\");const tag=(s,n)=>{const m=s.match(new RegExp('<'+n+'(?:\\\\s[^>]*)?>([\\\\s\\S]*?)<\\\\/'+n+'\\\\s*>','i'));return m?dec(m[1]):''};const posts=blocks.map(b=>{const content=tag(b,'content:encoded')||tag(b,'description');const link=tag(b,'link');return {id:tag(b,'guid')||link,slug:(link.match(/\\/p\\/([^/?#]+)/)||[])[1]||'',title:tag(b,'title').replace(/<[^>]+>/g,''),link,date:tag(b,'pubDate'),author:tag(b,'dc:creator'),excerpt:content.replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').slice(0,280),image:((content.match(/<img[^>]+src=[\\\"']([^\\\"']+)/i)||[])[1]||''),content}}).filter(p=>p.title&&p.content);fs.writeFileSync('_site/feed.json',JSON.stringify({posts,updatedAt:new Date().toISOString(),source:'substack-rss'}));"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
