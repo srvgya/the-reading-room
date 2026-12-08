@@ -1003,7 +1003,10 @@ body, body * { cursor: url('/assets/pixel-cursor-48.webp') 3 3, auto !important;
 }
 :root[data-theme="dark"] .rr-start img,
 :root[data-theme="dark"] .rr-home-link img,
-:root[data-theme="dark"] .rr-stars-art { mix-blend-mode:screen; }
+:root[data-theme="dark"] .rr-stars-art { mix-blend-mode:multiply; }
+.rr-interior-actions .rr-theme { position:static !important; width:auto !important; min-width:64px !important; height:auto !important; border-radius:0 !important; padding:8px 12px !important; background:transparent !important; }
+.rr-interior-actions { gap:22px !important; }
+.rr-interior-actions>a { display:inline-flex; align-items:center; min-height:34px; }
 @media(max-width:600px) {
   .rr-start { width:90vw !important; height:clamp(115px,35vw,180px) !important; }
   .rr-home-menu { width:min(520px,92vw) !important; gap:clamp(8px,1.6vh,14px) !important; }
