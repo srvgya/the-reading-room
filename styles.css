@@ -786,7 +786,7 @@ body{background:var(--paper);color:var(--ink)}
 .about-seal small{background:var(--paper)}
 .signature{color:var(--accent)}
 .mini-spine{background:#33477f}.spine-1{background:#9b6b75}.spine-2{background:#566c9d}.spine-3{background:#777b8c}
-body.immersive-home,body.immersive-home *,body.rr-interior,body.rr-interior *{cursor:url('/assets/pixel-cursor-48.png') 3 3,auto}
+body.immersive-home,body.immersive-home *,body.rr-interior,body.rr-interior *{cursor:url('/assets/pixel-cursor-48.webp') 3 3,auto}
 .rr-immersive{position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--paper);color:var(--ink)}
 .rr-entry,.rr-world{position:absolute;inset:0;background:var(--paper);color:var(--ink);overflow:hidden}
 .rr-entry{z-index:2;display:grid;place-items:center;transition:opacity .28s ease}
