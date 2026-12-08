@@ -24,48 +24,25 @@ return'<div class="post-list">'+items.map((p,i)=>'<article class="post-row"><spa
 }
 function shell(eyebrow,title,intro,content){return'<section class="archive-page"><div class="page-heading"><div class="page-code">'+esc(eyebrow)+'</div><h1>'+esc(title)+'<span>.</span></h1><p>'+esc(intro)+'</p><div class="heading-rule"><span>THE READING ROOM / INDEXED PAPERS</span><span>'+String(posts.length).padStart(3,'0')+' ENTRIES IN RECORD</span></div></div>'+content+'</section>';}
 function home(){
-const atlas='/assets/collage-atlas.jpg';
-const sticker=(name,label,href,x,y,w,rot,px,py)=>'<a class="mw-sticker '+name+'" href="'+href+'" data-mw-drag style="--x:'+x+'%;--y:'+y+'%;--w:'+w+'%;--rot:'+rot+'deg;--px:'+px+'%;--py:'+py+'%" aria-label="'+label+'" title="'+label+'"></a>';
-view.innerHTML='<section class="world-home"><div class="mw-topline"><span>THE READING ROOM</span><span>A PERSONAL ARCHIVE / NEW DELHI</span></div><div class="mw-stage" aria-label="An interactive collage of my world">'+
-'<div class="mw-scribble mw-scribble-a">little things, big feelings</div><div class="mw-scribble mw-scribble-b">collected along the way ✳</div>'+
-'<div class="mw-earth" data-mw-earth tabindex="0" role="img" aria-label="Drag to turn my world"><div class="mw-earth-image"></div><span class="mw-earth-orbit"></span></div>'+
-'<h1 class="mw-title"><span>my</span><span>world</span></h1>'+
-'<a class="mw-paper mw-paper-blue" href="#/about" data-mw-drag style="--x:42%;--y:9%;--rot:-5deg"><small>WELCOME TO</small><strong>my little corner<br>of the internet.</strong><i>— S.</i></a>'+
-'<a class="mw-paper mw-paper-yellow" href="#/ramblings" data-mw-drag style="--x:71%;--y:12%;--rot:6deg"><small>REMINDER</small><strong>Stay curious.<br>Keep looking.</strong><i>OKAY ✓</i></a>'+
-sticker('mw-eightball','A little luck','#/ramblings',7,15,10,-12,66.7,0)+
-sticker('mw-shark','Keep swimming','#/ramblings',23,4,12,9,100,0)+
-sticker('mw-flower','A blue flower','#/personal-essays',82,7,12,-8,66.7,33.3)+
-sticker('mw-record','Now playing','#/bookshelf',84,39,14,8,100,33.3)+
-sticker('mw-butterfly','A little wonder','#/personal-essays',5,57,13,-9,0,66.7)+
-sticker('mw-camera','Collected memories','#/collaborations',88,73,12,-6,33.3,66.7)+
-sticker('mw-megaphone','Hear an announcement','#/collaborations',3,30,15,-12,66.7,66.7)+
-sticker('mw-player','Play something','#/bookshelf',67,25,19,-3,100,66.7)+
-sticker('mw-sunflower','A sunflower','#/personal-essays',33,83,15,8,0,100)+
-sticker('mw-waves','A little ocean','#/ramblings',0,76,24,2,33.3,100)+
-sticker('mw-stamp','Postcard from somewhere','#/about',77,85,10,7,66.7,100)+
-sticker('mw-note','A note to keep','#/personal-essays',49,84,12,-5,100,100)+
-'<button class="mw-announcement" type="button" data-mw-announce aria-label="Hear a little announcement">✳</button>'+
-'<div class="mw-bottom-note">DRAG THE OBJECTS · TURN THE EARTH · FOLLOW WHAT CATCHES YOUR EYE</div></div>'+
-'<div class="mw-footer"><span>AN ONGOING COLLECTION OF WRITING, READING & OTHER OBSESSIONS</span><button type="button" data-mw-shuffle>SHUFFLE THE WORLD ↻</button><button type="button" data-mw-reset>RESET ↺</button></div><div class="mw-toast" role="status" aria-live="polite"></div></section>';
-const stage=view.querySelector('.mw-stage'),toast=view.querySelector('.mw-toast');
-let active=null,offset={x:0,y:0},moved=false,earthStart=null,earthTurn=0;
-function persist(){try{localStorage.setItem('trr-my-world',JSON.stringify([...stage.querySelectorAll('[data-mw-drag]')].map(el=>({x:el.style.getPropertyValue('--x'),y:el.style.getPropertyValue('--y'),rot:el.style.getPropertyValue('--rot')}))))}catch(e){}}
-try{const saved=JSON.parse(localStorage.getItem('trr-my-world')||'[]');stage.querySelectorAll('[data-mw-drag]').forEach((el,i)=>{if(saved[i]){if(saved[i].x)el.style.setProperty('--x',saved[i].x);if(saved[i].y)el.style.setProperty('--y',saved[i].y);if(saved[i].rot)el.style.setProperty('--rot',saved[i].rot);}})}catch(e){}
-stage.querySelectorAll('[data-mw-drag]').forEach(el=>{
-el.addEventListener('pointerdown',e=>{if(e.button!==0)return;active=el;moved=false;const b=el.getBoundingClientRect();offset={x:e.clientX-(b.left+b.width/2),y:e.clientY-(b.top+b.height/2)};el.classList.add('mw-moving');el.setPointerCapture(e.pointerId);});
-el.addEventListener('pointermove',e=>{if(active!==el)return;const b=stage.getBoundingClientRect();const x=Math.max(2,Math.min(98,(e.clientX-offset.x-b.left)/b.width*100));const y=Math.max(2,Math.min(98,(e.clientY-offset.y-b.top)/b.height*100));if(Math.abs(x-parseFloat(el.style.getPropertyValue('--x')))>1||Math.abs(y-parseFloat(el.style.getPropertyValue('--y')))>1)moved=true;el.style.setProperty('--x',x+'%');el.style.setProperty('--y',y+'%');});
-const finish=()=>{if(active===el){active=null;el.classList.remove('mw-moving');if(moved){el.dataset.moved='true';setTimeout(()=>delete el.dataset.moved,250);persist();}}};el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);
-el.addEventListener('click',e=>{if(el.dataset.moved==='true'){e.preventDefault();e.stopPropagation();}});
+document.body.classList.add('immersive-home');
+view.innerHTML='<section class="rr-entry" aria-label="The Reading Room entrance"><div class="rr-entry-center"><button class="rr-start" type="button" aria-label="Start"><span>START</span></button></div></section><section class="rr-world" hidden><div class="rr-corner">THE READING ROOM<span>·</span></div><button class="rr-theme" type="button" aria-label="Switch colour theme">◐</button><div class="rr-stars" aria-hidden="true"></div><a class="rr-object rr-welcome" href="#/archive" aria-label="Welcome to my world"><span>WELCOME TO MY WORLD :)</span></a><a class="rr-object rr-memories" href="#/memories" aria-label="These memories make me smile"><span>THESE<br><b>MEMORIES</b><br>MAKE ME SMILE</span></a><a class="rr-object rr-achievement" href="#/achievements" aria-label="Achievement made"><span>✦ Achievement Made!<br><small>The End?</small></span></a><div class="rr-note">a little collection of everything</div></section>';
+const entry=view.querySelector('.rr-entry'),world=view.querySelector('.rr-world');
+const startButton=view.querySelector('.rr-start');
+startButton.addEventListener('click',()=>{entry.classList.add('rr-leaving');setTimeout(()=>{entry.hidden=true;world.hidden=false;document.body.classList.add('rr-in-world');},320);});
+const theme=view.querySelector('.rr-theme');
+theme.addEventListener('click',()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem('trr-theme',document.documentElement.dataset.theme);});
+const positions=new Map();
+world.querySelectorAll('.rr-object').forEach((el,i)=>{
+const initial=[['22%','32%'],['70%','45%'],['48%','76%']][i];
+el.style.left=initial[0];el.style.top=initial[1];
+let dragging=false,dx=0,dy=0,moved=false;
+el.addEventListener('pointerdown',e=>{if(e.button!==0)return;dragging=true;moved=false;const r=el.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;el.setPointerCapture(e.pointerId);el.classList.add('is-dragging');});
+el.addEventListener('pointermove',e=>{if(!dragging)return;const r=world.getBoundingClientRect();el.style.left=Math.max(0,Math.min(100,(e.clientX-r.left-dx)/r.width*100))+'%';el.style.top=Math.max(0,Math.min(100,(e.clientY-r.top-dy)/r.height*100))+'%';moved=true;});
+const finish=()=>{dragging=false;el.classList.remove('is-dragging');if(moved){el.dataset.dragged='1';setTimeout(()=>delete el.dataset.dragged,250);}};
+el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);el.addEventListener('click',e=>{if(el.dataset.dragged){e.preventDefault();delete el.dataset.dragged;}});
 });
-const earth=stage.querySelector('[data-mw-earth]');
-earth.addEventListener('pointerdown',e=>{earthStart={x:e.clientX,turn:earthTurn};earth.setPointerCapture(e.pointerId);});
-earth.addEventListener('pointermove',e=>{if(!earthStart)return;earthTurn=earthStart.turn+(e.clientX-earthStart.x)*.5;earth.style.setProperty('--turn',earthTurn+'deg');});
-earth.addEventListener('pointerup',()=>earthStart=null);earth.addEventListener('pointercancel',()=>earthStart=null);
-earth.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){earthTurn+=(e.key==='ArrowLeft'?-12:12);earth.style.setProperty('--turn',earthTurn+'deg');}});
-view.querySelector('[data-mw-announce]').addEventListener('click',()=>{toast.textContent='Psst… welcome to my world. Have a look around.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2800);});
-view.querySelector('[data-mw-shuffle]').addEventListener('click',()=>{stage.querySelectorAll('[data-mw-drag]').forEach(el=>{el.style.setProperty('--x',(4+Math.random()*90)+'%');el.style.setProperty('--y',(5+Math.random()*87)+'%');el.style.setProperty('--rot',(Math.random()*26-13)+'deg');});persist();});
-view.querySelector('[data-mw-reset]').addEventListener('click',()=>{localStorage.removeItem('trr-my-world');home();});
 }
+
 function bookshelf(){
 const books=[['The Human Condition','Hannah Arendt','POLITICAL THEORY'],['Ways of Seeing','John Berger','ART & CULTURE'],['The Argumentative Indian','Amartya Sen','INDIA & IDEAS'],['The Fire Next Time','James Baldwin','ESSAYS']];
 const rows=books.map((b,i)=>'<div class="shelf-entry"><span class="shelf-no">0'+(i+1)+'</span><div class="mini-spine spine-'+i+'"></div><div><strong>'+esc(b[0])+'</strong><small>'+esc(b[1])+'</small></div><span class="shelf-tag">'+esc(b[2])+'</span></div>').join('');
@@ -88,8 +65,9 @@ view.innerHTML='<section class="reader-page"><div class="reader-toolbar"><a clas
 document.title=p.title+' — The Reading Room';
 }
 function route(){
+document.body.classList.remove('immersive-home','rr-in-world');
 const h=window.location.hash.replace(/^#\/?/,'');const m=h.match(/^read\/(.+)$/);
-if(m)article(decodeURIComponent(m[1]));else if(h==='bookshelf')view.innerHTML=bookshelf();else if(h==='about')view.innerHTML=about();else if(sections[h]){const s=sections[h];view.innerHTML=shell(s.eyebrow,s.title,s.intro,cards(posts.filter(p=>categoryFor(p)===h)));}else home();
+if(m)article(decodeURIComponent(m[1]));else if(h==='bookshelf')view.innerHTML=bookshelf();else if(h==='archive')view.innerHTML=shell('THE COLLECTION','The Archive','Writing, reading and ideas collected here.','<div class="post-list"><a href="#/ramblings">Ramblings ↗</a><a href="#/personal-essays">Personal Essays ↗</a><a href="#/books-reviewed">Books Reviewed ↗</a><a href="#/collaborations">Collaborations ↗</a><a href="#/bookshelf">The Bookshelf ↗</a></div>');else if(h==='memories')view.innerHTML=shell('PERSONAL COLLECTION','These memories make me smile','A gallery of moments, places and people.','<p class="empty-state">Photographs will be added here.</p>');else if(h==='achievements')view.innerHTML=shell('PERSONAL RECORD','Achievements','A record of milestones and things worth celebrating.','<p class="empty-state">Achievements will be added here.</p>');else if(h==='about')view.innerHTML=about();else if(sections[h]){const s=sections[h];view.innerHTML=shell(s.eyebrow,s.title,s.intro,cards(posts.filter(p=>categoryFor(p)===h)));}else home();
 if(menu)menu.classList.remove('open');if(toggle)toggle.setAttribute('aria-expanded','false');
 document.querySelectorAll('.main-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#/'+h));
 if(!m)document.title='The Reading Room — Sarvagya';window.scrollTo({top:0,behavior:'instant'});
