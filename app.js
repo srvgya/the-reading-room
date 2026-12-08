@@ -83,12 +83,12 @@ view.innerHTML='<section class="reader-page"><div class="reader-toolbar"><a clas
 document.title=p.title+' — The Reading Room';
 }
 function route(){
-const h=window.location.hash.replace(/^#\\/?/,'');const m=h.match(/^read\\/(.+)$/);
+const raw=window.location.hash;const h=raw.startsWith('#/')?raw.slice(2):raw.slice(1);const isRead=h.startsWith('read/');const slug=isRead?h.slice(5):'';
 if(!sessionStorage.getItem('trr-entered')){startScreen();return;}
-if(m)article(decodeURIComponent(m[1]));else if(h==='archive')archive();else if(h==='memories')memories();else if(h==='achievements')achievements();else if(h==='home'||!h)home();else if(h==='bookshelf')view.innerHTML=bookshelf();else if(h==='about')view.innerHTML=about();else if(sections[h]){const s=sections[h];view.innerHTML=shell(s.eyebrow,s.title,s.intro,cards(posts.filter(p=>categoryFor(p)===h)));}else home();
+if(isRead)article(decodeURIComponent(slug));else if(h==='archive')archive();else if(h==='memories')memories();else if(h==='achievements')achievements();else if(h==='home'||!h)home();else if(h==='bookshelf')view.innerHTML=bookshelf();else if(h==='about')view.innerHTML=about();else if(sections[h]){const s=sections[h];view.innerHTML=shell(s.eyebrow,s.title,s.intro,cards(posts.filter(p=>categoryFor(p)===h)));}else home();
 if(menu)menu.classList.remove('open');if(toggle)toggle.setAttribute('aria-expanded','false');
-document.querySelectorAll('.main-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#/'+h));
-if(!m)document.title='The Reading Room — Sarvagya';window.scrollTo({top:0,behavior:'instant'});
+document.querySelectorAll('.main-nav a').forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#/'+h));
+if(!isRead)document.title='The Reading Room — Sarvagya';window.scrollTo({top:0,behavior:'instant'});
 }
 async function loadFeed(){
 let last='No response from the feed service';
