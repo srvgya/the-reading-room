@@ -925,3 +925,80 @@ body.immersive-home, body.immersive-home * {
   .rr-home-menu { gap:8px; }
   .rr-home-link img { max-height:18vh; }
 }
+
+/* Final artwork correction: blend against the actual paper canvas, not an isolated layer. */
+.rr-immersive { isolation:auto !important; background:var(--paper) !important; }
+.rr-world { isolation:auto !important; background:var(--paper) !important; }
+.rr-home-menu {
+  width:min(390px,42vw) !important;
+  max-height:calc(100svh - 118px) !important;
+  gap:clamp(12px,2vh,18px) !important;
+  overflow:visible !important;
+  justify-content:center !important;
+}
+.rr-home-link {
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  flex:0 0 auto !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+.rr-home-link img {
+  display:block !important;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  background:transparent !important;
+  mix-blend-mode:multiply !important;
+  filter:none !important;
+}
+.rr-welcome-link img { width:min(100%,300px) !important; }
+.rr-memories-link img { width:min(100%,370px) !important; }
+.rr-achievement-link img { width:min(100%,370px) !important; }
+.rr-stars-art {
+  width:clamp(76px,8vw,112px) !important;
+  max-height:18vh !important;
+  mix-blend-mode:multiply !important;
+  filter:none !important;
+  background:transparent !important;
+}
+.rr-start {
+  width:min(330px,48vw) !important;
+  height:auto !important;
+  aspect-ratio:695 / 194 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  filter:none !important;
+}
+.rr-start img {
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  object-fit:contain !important;
+  background:transparent !important;
+  mix-blend-mode:multiply !important;
+  image-rendering:pixelated !important;
+}
+.rr-start:hover { transform:translate(-50%,-50%) scale(1.025) !important; }
+body.immersive-home, body.immersive-home * {
+  cursor:url('/assets/pixel-cursor.png') 2 2, auto !important;
+}
+@media(max-width:760px) {
+  .rr-home-menu { width:min(84vw,350px) !important; gap:14px !important; }
+  .rr-welcome-link img { width:min(100%,280px) !important; }
+  .rr-memories-link img,.rr-achievement-link img { width:100% !important; }
+  .rr-start { width:min(78vw,310px) !important; }
+  .rr-stars-art { width:70px !important; }
+}
+@media(max-height:650px) {
+  .rr-home-menu { gap:8px !important; }
+  .rr-home-link img { max-height:17vh !important; width:auto !important; max-width:100% !important; }
+}
