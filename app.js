@@ -35,7 +35,7 @@ const exhibits=[
 let saved={};try{saved=JSON.parse(localStorage.getItem('trr-board-layout')||'{}')||{};}catch(e){}
 let custom=[];try{custom=JSON.parse(localStorage.getItem('trr-custom-notes')||'[]')||[];}catch(e){}
 const objectMarkup=(item,isCustom=false)=>{
-const pos=saved[item.id]||item;
+const compact=window.matchMedia('(max-width:760px)').matches;const mobilePositions={ramblings:{x:26,y:17},essays:{x:74,y:17},books:{x:26,y:49},collabs:{x:74,y:49},shelf:{x:26,y:81},about:{x:74,y:81}};const pos=saved[item.id]||(compact?{...item,...(mobilePositions[item.id]||{})}:item);
 return '<article class="museum-object object-'+esc(item.kind||'note')+(isCustom?' custom-object':'')+'" data-object-id="'+esc(item.id)+'" style="--x:'+pos.x+'%;--y:'+pos.y+'%;--rotation:'+(pos.r||0)+'deg">'+
 '<button class="object-grip" type="button" aria-label="Drag '+esc(item.title)+' to rearrange"><span>✣</span><span>HOLD & MOVE</span></button>'+
 '<div class="object-art" aria-hidden="true"><span class="art-mark"></span><span class="art-number">'+(isCustom?'NOTE':esc(item.kicker.split('/')[1]||'TRR'))+'</span></div>'+
