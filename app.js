@@ -24,58 +24,47 @@ return'<div class="post-list">'+items.map((p,i)=>'<article class="post-row"><spa
 }
 function shell(eyebrow,title,intro,content){return'<section class="archive-page"><div class="page-heading"><div class="page-code">'+esc(eyebrow)+'</div><h1>'+esc(title)+'<span>.</span></h1><p>'+esc(intro)+'</p><div class="heading-rule"><span>THE READING ROOM / INDEXED PAPERS</span><span>'+String(posts.length).padStart(3,'0')+' ENTRIES IN RECORD</span></div></div>'+content+'</section>';}
 function home(){
-const exhibits=[
-{id:'ramblings',title:'Ramblings',kicker:'FIELD NOTES / 01',kind:'paper',x:17,y:27,r:-4,preview:'Fragments, observations & unfinished thoughts.',body:'A cabinet for loose observations, passing preoccupations and ideas that have not yet found a home. The margins are part of the work.'},
-{id:'essays',title:'Personal Essays',kicker:'PERSONAL PAPERS / 02',kind:'canvas',x:48,y:22,r:2,preview:'Things remembered, reconsidered, lived.',body:'Longer reflections on memory, politics, culture and everyday life. Essays gathered as objects with a little room around them.'},
-{id:'books',title:'Books Reviewed',kicker:'READING ROOM / 03',kind:'book',x:79,y:31,r:4,preview:'Books to argue with. Books to keep.',body:'Reviews, reading notes and conversations with books. A record of what stayed, what resisted, and what deserved a second look.'},
-{id:'collabs',title:'Collaborations',kicker:'IN COMPANY / 04',kind:'photo',x:27,y:72,r:3,preview:'Ideas made with other people.',body:'Interviews, commissioned work, conversations and projects built in company. A collection of shared perspectives.'},
-{id:'shelf',title:'The Bookshelf',kicker:'OBJECTS & REFERENCES / 05',kind:'ticket',x:66,y:72,r:-3,preview:'A living register of books and references.',body:'A growing catalogue of books, passages, marginalia, records and things worth returning to.'},
-{id:'about',title:'About this place',kicker:'THE KEEPER / 00',kind:'note',x:88,y:77,r:2,preview:'A personal archive by Sarvagya.',body:'The Reading Room is my personal space for writing and collecting. I write about political life, books, culture and the things that make the world a little more legible.'}
-];
-let saved={};try{saved=JSON.parse(localStorage.getItem('trr-board-layout')||'{}')||{};}catch(e){}
-let custom=[];try{custom=JSON.parse(localStorage.getItem('trr-custom-notes')||'[]')||[];}catch(e){}
-const objectMarkup=(item,isCustom=false)=>{
-const compact=window.matchMedia('(max-width:760px)').matches;const mobilePositions={ramblings:{x:26,y:17},essays:{x:74,y:17},books:{x:26,y:49},collabs:{x:74,y:49},shelf:{x:26,y:81},about:{x:74,y:81}};const pos=saved[item.id]||(compact?{...item,...(mobilePositions[item.id]||{})}:item);
-return '<article class="museum-object object-'+esc(item.kind||'note')+(isCustom?' custom-object':'')+'" data-object-id="'+esc(item.id)+'" style="--x:'+pos.x+'%;--y:'+pos.y+'%;--rotation:'+(pos.r||0)+'deg">'+
-'<button class="object-grip" type="button" aria-label="Drag '+esc(item.title)+' to rearrange"><span>✣</span><span>HOLD & MOVE</span></button>'+
-'<div class="object-art" aria-hidden="true"><span class="art-mark"></span><span class="art-number">'+(isCustom?'NOTE':esc(item.kicker.split('/')[1]||'TRR'))+'</span></div>'+
-'<div class="object-copy"><div class="object-kicker">'+esc(item.kicker||'PERSONAL NOTE')+'</div><h2>'+esc(item.title)+'</h2><p class="object-preview handwriting">'+esc(item.preview||item.body)+'</p>'+
-'<div class="object-actions">'+(item.href?'<a href="'+esc(item.href)+'">EXPLORE ↗</a>':'')+'<button type="button" class="open-object" data-open-note="'+esc(item.id)+'">OPEN NOTE <span>↗</span></button></div></div><span class="object-pin" aria-hidden="true"></span></article>';
-};
-view.innerHTML='<section class="museum-home"><div class="museum-intro"><div><div class="museum-eyebrow"><span class="live-mark"></span> PRIVATE COLLECTION · NEW DELHI</div><h1>A room for<br><em>curious things.</em></h1><p class="museum-deck">Writing, books, references and things I keep coming back to.</p></div><div class="museum-side-note"><span>THE READING ROOM</span><p class="handwriting">“A personal archive is a portrait assembled over time.”</p><small>— A NOTE TO SELF</small></div></div>'+
-'<div class="gallery-heading"><div><span class="gallery-overline">EXHIBITION 001 / THE PERSONAL ARCHIVE</span><h2>The notice board</h2></div><div class="gallery-tools"><span class="drag-hint">DRAG THE OBJECTS · OPEN THE NOTES</span><button type="button" class="gallery-reset">RESET LAYOUT ↺</button><button type="button" class="add-note-trigger">＋ PIN A NOTE</button></div></div>'+
-'<div class="museum-wall" aria-label="Interactive notice board. Drag objects by their top handle, open notes, or add your own."><div class="wall-light wall-light-a"></div><div class="wall-light wall-light-b"></div><div class="wall-label">COLLECTION OF THOUGHTS <span>— 2026</span></div>'+exhibits.map(x=>objectMarkup({...x,href:x.id==='shelf'?'#/bookshelf':x.id==='about'?'#/about':'#/'+(x.id==='essays'?'personal-essays':x.id==='books'?'books-reviewed':x.id==='collabs'?'collaborations':x.id)})).join('')+custom.map(x=>objectMarkup(x,true)).join('')+'<div class="wall-caption">PLEASE TOUCH THE EXHIBITS <span>·</span> EVERYTHING IS A WORK IN PROGRESS</div></div>'+
-'<div class="museum-footnote"><span>AN ARCHIVE IN MOTION</span><span>MOVE THINGS AROUND. MAKE YOUR OWN ORDER.</span></div>'+
-'<div class="note-overlay" hidden><div class="note-backdrop" data-close-note></div><section class="note-detail" role="dialog" aria-modal="true" aria-labelledby="note-detail-title"><button class="note-close" type="button" data-close-note aria-label="Close note">×</button><div class="note-detail-kicker">THE READING ROOM / MARGINALIA</div><h2 id="note-detail-title"></h2><div class="note-detail-body handwriting"></div><div class="note-detail-footer">A NOTE FROM THE COLLECTION <span>✳</span></div></section></div>'+
-'<div class="note-editor-overlay" hidden><div class="note-backdrop" data-close-editor></div><form class="note-editor" aria-label="Create a personal note"><button class="note-close" type="button" data-close-editor aria-label="Close editor">×</button><div class="note-detail-kicker">ADD TO THE WALL / PERSONAL MARGINALIA</div><label>NOTE TITLE<input name="title" maxlength="54" required placeholder="A thought worth keeping"></label><label>YOUR NOTE<textarea name="body" maxlength="360" required rows="5" placeholder="Write something in your own words…"></textarea></label><div class="editor-actions"><span>Saved in this browser</span><button type="submit">PIN TO THE WALL ↗</button></div></form></div></section>';
-const wall=view.querySelector('.museum-wall'),overlay=view.querySelector('.note-overlay'),editor=view.querySelector('.note-editor-overlay');
-const allItems=[...exhibits,...custom];
-function persistLayout(){const next={};wall.querySelectorAll('.museum-object').forEach(el=>{next[el.dataset.objectId]={x:parseFloat(el.style.getPropertyValue('--x'))||parseFloat(getComputedStyle(el).getPropertyValue('--x'))||50,y:parseFloat(el.style.getPropertyValue('--y'))||50,r:parseFloat(el.style.getPropertyValue('--rotation'))||0};});localStorage.setItem('trr-board-layout',JSON.stringify(next));}
-let active=null,offset={x:0,y:0};
-wall.querySelectorAll('.museum-object').forEach(el=>{
-const grip=el.querySelector('.object-grip');
-grip.addEventListener('pointerdown',e=>{if(e.button!==0)return;active=el;const rect=wall.getBoundingClientRect(),box=el.getBoundingClientRect();offset.x=e.clientX-(box.left+box.width/2);offset.y=e.clientY-(box.top+box.height/2);el.classList.add('is-dragging');grip.setPointerCapture?.(e.pointerId);e.preventDefault();});
-grip.addEventListener('pointermove',e=>{if(active!==el)return;const rect=wall.getBoundingClientRect();const x=Math.max(8,Math.min(92,((e.clientX-offset.x-rect.left)/rect.width)*100));const y=Math.max(12,Math.min(88,((e.clientY-offset.y-rect.top)/rect.height)*100));el.style.setProperty('--x',x+'%');el.style.setProperty('--y',y+'%');});
-const finish=()=>{if(active===el){el.classList.remove('is-dragging');active=null;persistLayout();}};
-grip.addEventListener('pointerup',finish);grip.addEventListener('pointercancel',finish);
+const atlas='/assets/collage-atlas.jpg';
+const sticker=(name,label,href,x,y,w,rot,px,py)=>'<a class="mw-sticker '+name+'" href="'+href+'" data-mw-drag style="--x:'+x+'%;--y:'+y+'%;--w:'+w+'%;--rot:'+rot+'deg;--px:'+px+'%;--py:'+py+'%" aria-label="'+label+'" title="'+label+'"></a>';
+view.innerHTML='<section class="world-home"><div class="mw-topline"><span>THE READING ROOM</span><span>A PERSONAL ARCHIVE / NEW DELHI</span></div><div class="mw-stage" aria-label="An interactive collage of my world">'+
+'<div class="mw-scribble mw-scribble-a">little things, big feelings</div><div class="mw-scribble mw-scribble-b">collected along the way ✳</div>'+
+'<div class="mw-earth" data-mw-earth tabindex="0" role="img" aria-label="Drag to turn my world"><div class="mw-earth-image"></div><span class="mw-earth-orbit"></span></div>'+
+'<h1 class="mw-title"><span>my</span><span>world</span></h1>'+
+'<a class="mw-paper mw-paper-blue" href="#/about" data-mw-drag style="--x:42%;--y:9%;--rot:-5deg"><small>WELCOME TO</small><strong>my little corner<br>of the internet.</strong><i>— S.</i></a>'+
+'<a class="mw-paper mw-paper-yellow" href="#/ramblings" data-mw-drag style="--x:71%;--y:12%;--rot:6deg"><small>REMINDER</small><strong>Stay curious.<br>Keep looking.</strong><i>OKAY ✓</i></a>'+
+sticker('mw-eightball','A little luck','#/ramblings',7,15,10,-12,66.7,0)+
+sticker('mw-shark','Keep swimming','#/ramblings',23,4,12,9,100,0)+
+sticker('mw-flower','A blue flower','#/personal-essays',82,7,12,-8,66.7,33.3)+
+sticker('mw-record','Now playing','#/bookshelf',84,39,14,8,100,33.3)+
+sticker('mw-butterfly','A little wonder','#/personal-essays',5,57,13,-9,0,66.7)+
+sticker('mw-camera','Collected memories','#/collaborations',88,73,12,-6,33.3,66.7)+
+sticker('mw-megaphone','Hear an announcement','#/collaborations',3,30,15,-12,66.7,66.7)+
+sticker('mw-player','Play something','#/bookshelf',67,25,19,-3,100,66.7)+
+sticker('mw-sunflower','A sunflower','#/personal-essays',33,83,15,8,0,100)+
+sticker('mw-waves','A little ocean','#/ramblings',0,76,24,2,33.3,100)+
+sticker('mw-stamp','Postcard from somewhere','#/about',77,85,10,7,66.7,100)+
+sticker('mw-note','A note to keep','#/personal-essays',49,84,12,-5,100,100)+
+'<button class="mw-announcement" type="button" data-mw-announce aria-label="Hear a little announcement">✳</button>'+
+'<div class="mw-bottom-note">DRAG THE OBJECTS · TURN THE EARTH · FOLLOW WHAT CATCHES YOUR EYE</div></div>'+
+'<div class="mw-footer"><span>AN ONGOING COLLECTION OF WRITING, READING & OTHER OBSESSIONS</span><button type="button" data-mw-shuffle>SHUFFLE THE WORLD ↻</button><button type="button" data-mw-reset>RESET ↺</button></div><div class="mw-toast" role="status" aria-live="polite"></div></section>';
+const stage=view.querySelector('.mw-stage'),toast=view.querySelector('.mw-toast');
+let active=null,offset={x:0,y:0},moved=false,earthStart=null,earthTurn=0;
+function persist(){try{localStorage.setItem('trr-my-world',JSON.stringify([...stage.querySelectorAll('[data-mw-drag]')].map(el=>({x:el.style.getPropertyValue('--x'),y:el.style.getPropertyValue('--y'),rot:el.style.getPropertyValue('--rot')}))))}catch(e){}}
+try{const saved=JSON.parse(localStorage.getItem('trr-my-world')||'[]');stage.querySelectorAll('[data-mw-drag]').forEach((el,i)=>{if(saved[i]){if(saved[i].x)el.style.setProperty('--x',saved[i].x);if(saved[i].y)el.style.setProperty('--y',saved[i].y);if(saved[i].rot)el.style.setProperty('--rot',saved[i].rot);}})}catch(e){}
+stage.querySelectorAll('[data-mw-drag]').forEach(el=>{
+el.addEventListener('pointerdown',e=>{if(e.button!==0)return;active=el;moved=false;const b=el.getBoundingClientRect();offset={x:e.clientX-(b.left+b.width/2),y:e.clientY-(b.top+b.height/2)};el.classList.add('mw-moving');el.setPointerCapture(e.pointerId);});
+el.addEventListener('pointermove',e=>{if(active!==el)return;const b=stage.getBoundingClientRect();const x=Math.max(2,Math.min(98,(e.clientX-offset.x-b.left)/b.width*100));const y=Math.max(2,Math.min(98,(e.clientY-offset.y-b.top)/b.height*100));if(Math.abs(x-parseFloat(el.style.getPropertyValue('--x')))>1||Math.abs(y-parseFloat(el.style.getPropertyValue('--y')))>1)moved=true;el.style.setProperty('--x',x+'%');el.style.setProperty('--y',y+'%');});
+const finish=()=>{if(active===el){active=null;el.classList.remove('mw-moving');if(moved){el.dataset.moved='true';setTimeout(()=>delete el.dataset.moved,250);persist();}}};el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);
+el.addEventListener('click',e=>{if(el.dataset.moved==='true'){e.preventDefault();e.stopPropagation();}});
 });
-wall.addEventListener('click',e=>{
-const rotate=e.target.closest('.object-rotate');
-if(rotate){const el=rotate.closest('.museum-object'),r=(parseFloat(el.style.getPropertyValue('--rotation'))||0)+12;el.style.setProperty('--rotation',r+'deg');persistLayout();return;}
-const open=e.target.closest('[data-open-note]');if(!open)return;
-const item=allItems.find(x=>x.id===open.dataset.openNote);if(!item)return;
-view.querySelector('#note-detail-title').textContent=item.title;view.querySelector('.note-detail-body').textContent=item.body||item.preview;overlay.hidden=false;
-});
-wall.querySelectorAll('.museum-object').forEach(el=>{const grip=el.querySelector('.object-grip');const rotate=document.createElement('button');rotate.type='button';rotate.className='object-rotate';rotate.textContent='↻';rotate.setAttribute('aria-label','Rotate object');el.appendChild(rotate);});
-view.querySelector('.gallery-reset').addEventListener('click',()=>{localStorage.removeItem('trr-board-layout');home();});
-view.querySelectorAll('[data-close-note]').forEach(x=>x.addEventListener('click',()=>overlay.hidden=true));
-view.querySelector('.add-note-trigger').addEventListener('click',()=>{editor.hidden=false;editor.querySelector('input').focus();});
-view.querySelectorAll('[data-close-editor]').forEach(x=>x.addEventListener('click',()=>editor.hidden=true));
-view.querySelector('.note-editor').addEventListener('submit',e=>{
-e.preventDefault();const fd=new FormData(e.currentTarget),title=String(fd.get('title')||'').trim(),body=String(fd.get('body')||'').trim();if(!title||!body)return;
-const id='note-'+Date.now(),note={id,title,body,preview:body,kicker:'PERSONAL MARGINALIA',kind:'note',x:50,y:88,r:0};
-custom.push(note);localStorage.setItem('trr-custom-notes',JSON.stringify(custom));persistLayout();home();
-});
+const earth=stage.querySelector('[data-mw-earth]');
+earth.addEventListener('pointerdown',e=>{earthStart={x:e.clientX,turn:earthTurn};earth.setPointerCapture(e.pointerId);});
+earth.addEventListener('pointermove',e=>{if(!earthStart)return;earthTurn=earthStart.turn+(e.clientX-earthStart.x)*.5;earth.style.setProperty('--turn',earthTurn+'deg');});
+earth.addEventListener('pointerup',()=>earthStart=null);earth.addEventListener('pointercancel',()=>earthStart=null);
+earth.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){earthTurn+=(e.key==='ArrowLeft'?-12:12);earth.style.setProperty('--turn',earthTurn+'deg');}});
+view.querySelector('[data-mw-announce]').addEventListener('click',()=>{toast.textContent='Psst… welcome to my world. Have a look around.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2800);});
+view.querySelector('[data-mw-shuffle]').addEventListener('click',()=>{stage.querySelectorAll('[data-mw-drag]').forEach(el=>{el.style.setProperty('--x',(4+Math.random()*90)+'%');el.style.setProperty('--y',(5+Math.random()*87)+'%');el.style.setProperty('--rot',(Math.random()*26-13)+'deg');});persist();});
+view.querySelector('[data-mw-reset]').addEventListener('click',()=>{localStorage.removeItem('trr-my-world');home();});
 }
 function bookshelf(){
 const books=[['The Human Condition','Hannah Arendt','POLITICAL THEORY'],['Ways of Seeing','John Berger','ART & CULTURE'],['The Argumentative Indian','Amartya Sen','INDIA & IDEAS'],['The Fire Next Time','James Baldwin','ESSAYS']];
