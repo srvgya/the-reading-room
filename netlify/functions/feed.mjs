@@ -10,22 +10,21 @@ function decodeEntities(value = '') {
 }
 
 function tag(xml, name) {
-  const escaped = name.replace(':', '\\:');
-  const match = xml.match(new RegExp('<' + escaped + '(?:\\s[^>]*)?>([\\s\\S]*?)<\\/' + escaped + '\\s*>', 'i'));
+  const match = xml.match(new RegExp('<' + name + '(?:\\s[^>]*)?>([\\s\\S]*?)<\\/' + name + '\\s*>', 'i'));
   return match ? decodeEntities(match[1]) : '';
 }
 
-function plainText(html) {
-  return decodeEntities(html.replace(/<script[\\s\\S]*?<\\/script>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ')).trim();
+function plainText(html = '') {
+  return decodeEntities(html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).trim();
 }
 
 function slugFrom(link, guid) {
   const source = link || guid || '';
-  const match = source.match(/\\/p\\/([^/?#]+)/i);
+  const match = source.match(/\/p\/([^/?#]+)/i);
   return match ? match[1] : source.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '');
 }
 
-function extractImage(html) {
+function extractImage(html = '') {
   const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
   return match ? match[1] : '';
 }
@@ -35,7 +34,7 @@ export default async () => {
     const response = await fetch(FEED_URL, { headers: { 'User-Agent': 'TheReadingRoom/1.0' } });
     if (!response.ok) throw new Error('Substack returned ' + response.status);
     const xml = await response.text();
-    const items = [...xml.matchAll(/<item(?:\\s[^>]*)?>([\\s\\S]*?)<\\/item>/gi)].map(match => match[1]);
+    const items = [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].map(match => match[1]);
     const posts = items.map(item => {
       const title = plainText(tag(item, 'title'));
       const link = tag(item, 'link');
