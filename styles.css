@@ -898,3 +898,23 @@ body.immersive-home, body.immersive-home * { cursor:url('/assets/pixel-cursor-48
 .rr-start-art { display:block; width:100%; height:100%; background-image:url('/assets/readingroom-artwork.webp'); background-size:200% 300%; background-position:0 100%; background-repeat:no-repeat; }
 .rr-start { aspect-ratio:696 / 194; }
 .rr-start img { display:none; }
+
+/* Original individual artwork uploaded by the site owner. Do not use the compressed sprite atlas. */
+body.immersive-home, body.immersive-home * { cursor:url('/pixel-cursor-source.webp') 2 2, auto !important; }
+.rr-start { width:min(440px,76vw); aspect-ratio:696 / 194 !important; }
+.rr-start img { display:block !important; width:100%; height:auto; object-fit:contain; image-rendering:pixelated; }
+.rr-start-art { display:none !important; }
+.rr-home-menu { width:min(560px,82vw); gap:clamp(12px,2.2vh,22px); }
+.rr-home-link { width:100%; height:auto; min-height:0; }
+.rr-home-link img { display:block !important; width:100%; height:auto; max-height:clamp(82px,18vh,155px); object-fit:contain; image-rendering:auto; }
+.rr-welcome-link img { max-width:min(100%,560px); max-height:clamp(72px,14vh,120px); }
+.rr-memories-link img { max-height:clamp(110px,23vh,195px); }
+.rr-achievement-link img { max-height:clamp(90px,18vh,150px); }
+.rr-stars-art { display:block; width:clamp(75px,12vw,150px); height:auto; max-height:28vh; object-fit:contain; background:none; }
+.rr-art { display:none !important; }
+@media(max-width:600px) {
+ .rr-home-menu { width:min(460px,90vw); gap:clamp(12px,2vh,18px); }
+ .rr-home-link img { max-height:clamp(72px,16vh,125px); }
+ .rr-memories-link img { max-height:clamp(100px,20vh,150px); }
+ .rr-achievement-link img { max-height:clamp(80px,16vh,120px); }
+}
