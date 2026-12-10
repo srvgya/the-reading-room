@@ -20,7 +20,7 @@ jobs:
       - name: Prepare static site and refresh Substack feed
         run: |
           mkdir -p _site
-          cp index.html app.js styles.css *.webp _site/
+          cp index.html app.js styles.css achievements.html *.webp _site/
           cp -r assets _site/assets
           python3 - <<'PY'
           import html, json, re, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
