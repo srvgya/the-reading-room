@@ -22,7 +22,7 @@ jobs:
           mkdir -p _site
           cp index.html app.js styles.css achievements.html *.webp _site/
           cp -r assets _site/assets
-          python3 - <<'PY'
+          python3 - <<'PY' || echo '{"posts":[],"source":"feed-unavailable"}' > _site/feed.json
           import html, json, re, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
           BASE = "https://sarvagyaa.substack.com"
           HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36", "Accept": "application/rss+xml, application/xml, application/json, text/xml, */*", "Referer": BASE + "/"}
