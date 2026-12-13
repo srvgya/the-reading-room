@@ -1043,3 +1043,15 @@ body,.site-shell,.masthead,.topline,.access-strip,footer,.archive-page,.reader-p
 :root[data-theme="dark"] .reader-page.reader-sepia{background:#2d2921;color:#eee5d2}
 :root[data-theme="dark"] .reader-page.reader-sepia .reader-content,:root[data-theme="dark"] .reader-page.reader-sepia .reader-toolbar{color:#eee5d2}
 @media(max-width:680px){.essay-grid{grid-template-columns:1fr;gap:26px}.essay-card-copy p{min-height:0}.reader-controls{gap:6px}.reader-controls span{flex-basis:100%;margin-bottom:3px}.reader-article.reader-large .reader-content{font-size:19px}.archive-filter-row{font-size:7px}}
+
+/* Full chronological achievements register */
+.achievement-record{max-width:900px;margin:58px 0 0;color:var(--ink);font-family:var(--serif);line-height:1.7}
+.achievement-record .year{margin:48px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--accent);font:400 clamp(42px,6vw,58px)/1 var(--serif);letter-spacing:-.045em}
+.achievement-record h2{margin:48px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line);font:400 clamp(27px,4vw,36px)/1.15 var(--serif);letter-spacing:-.035em;color:var(--ink)}
+.achievement-record h3{margin:28px 0 8px;color:var(--accent);font:10px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.achievement-record ul{margin:8px 0 28px;padding-left:22px}
+.achievement-record li{padding:5px 0 5px 4px;color:var(--muted);font:15px/1.75 var(--serif)}
+.achievement-record li::marker{color:var(--accent)}
+.achievement-record em{color:var(--ink)}
+.achievement-loading{color:var(--muted);font:14px var(--serif)}
+@media(max-width:600px){.achievement-record{margin-top:42px}.achievement-record li{font-size:14px}.achievement-record h2{margin-top:38px}}
