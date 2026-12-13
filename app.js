@@ -1,4 +1,5 @@
 (() => {
+// The achievements route loads the complete chronological record from achievements.html.
 const FEED_URLS=['./feed.json'];
 const view=document.getElementById('view'),status=document.getElementById('feed-status'),menu=document.querySelector('.main-nav'),toggle=document.querySelector('.menu-toggle'),themeToggle=document.querySelector('.theme-toggle');
 if(!view)return;let posts=[],feedError='';
