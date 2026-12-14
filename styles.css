@@ -1193,3 +1193,55 @@ html,body,.site-shell,.rr-immersive,.rr-immersive a,.rr-immersive button,a,butto
 .month-grid,.month-card,.month-label,.month-count{display:none!important}
 @media(max-width:760px){.essay-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.essay-card-title{font-size:12px}}
 @media(max-width:460px){.essay-grid{grid-template-columns:1fr 1fr;gap:18px 10px}.essay-card-image{aspect-ratio:1.2}}
+
+/* Distinct, technical display voice for personal records */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Mono:wght@400;700&display=swap');
+.achievement-record,.achievement-record h1,.achievement-record h2,.achievement-record h3,
+.achievement-record .achievement-year,.achievement-record .achievement-title,
+.achievement-record .achievement-meta{font-family:'Share Tech Mono','Space Mono',monospace!important;letter-spacing:.015em!important}
+.achievement-record h1,.achievement-record h2,.achievement-record h3{font-weight:400!important}
+.rr-folder{font-family:'Share Tech Mono','Space Mono',monospace!important;font-weight:400!important;letter-spacing:.025em!important}
+.rr-folder span:last-child{font-family:'Share Tech Mono','Space Mono',monospace!important;font-weight:400!important}
+.rr-folder,.rr-home-link{z-index:4!important;pointer-events:auto!important}
+.rr-folder-achievements{cursor:pointer!important}
+.rr-folder-thoughts{cursor:pointer!important}
+/* Keep the top navigation from colliding with page content on narrow screens */
+.rr-interior-bar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:nowrap!important;width:100%!important;box-sizing:border-box!important}
+.rr-interior-brand{flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important}
+.rr-interior-actions{display:flex!important;align-items:center!important;gap:9px!important;flex:0 0 auto!important}
+.rr-interior-actions>a{white-space:nowrap!important;font-size:8px!important;letter-spacing:.06em!important}
+@media(max-width:700px){
+ .rr-interior-bar{padding:12px 12px!important;min-height:48px!important}
+ .rr-interior-brand{font-size:8px!important;letter-spacing:.08em!important}
+ .rr-interior-actions{gap:7px!important}
+ .rr-interior-actions>a{font-size:7px!important;letter-spacing:0!important}
+ .rr-interior-actions .rr-theme{position:relative!important;top:auto!important;right:auto!important;width:32px!important;min-width:32px!important;height:22px!important;min-height:22px!important}
+ .rr-interior-actions .rr-switch-lever{width:13px!important;height:16px!important}
+ :root[data-theme="dark"] .rr-interior-actions .rr-switch-lever{left:15px!important}
+ .archive-page{padding-left:14px!important;padding-right:14px!important}
+ .page-heading{margin-top:18px!important}
+}
+/* Mobile landing page: intentional vertical composition, no random overlap */
+@media(max-width:700px){
+ .rr-world{min-height:100svh!important;height:100svh!important;overflow:hidden!important}
+ .rr-home-menu{position:absolute!important;inset:58px 12px 18px!important;width:auto!important;height:auto!important;max-height:none!important;overflow:hidden!important}
+ .rr-welcome-link{left:50%!important;top:22%!important;width:90%!important}
+ .rr-welcome-link img{width:min(88vw,330px)!important;max-width:88vw!important}
+ .rr-memories-link{left:50%!important;top:43%!important;width:82%!important}
+ .rr-memories-link img{width:min(78vw,300px)!important;max-width:78vw!important}
+ .rr-achievement-link{left:50%!important;top:61%!important;width:72%!important}
+ .rr-achievement-link img{width:min(68vw,260px)!important;max-width:68vw!important}
+ .rr-folder-achievements{left:28%!important;top:84%!important;width:110px!important}
+ .rr-folder-thoughts{left:72%!important;top:84%!important;width:110px!important}
+ .rr-folder{font-size:10px!important;gap:5px!important}
+ .rr-folder-icon{width:54px!important;height:38px!important}
+ .rr-world .rr-theme{top:13px!important;right:14px!important}
+}
+@media(max-width:380px){
+ .rr-welcome-link{top:20%!important}
+ .rr-memories-link{top:41%!important}
+ .rr-achievement-link{top:60%!important}
+ .rr-folder-achievements{left:27%!important;top:83%!important}
+ .rr-folder-thoughts{left:73%!important;top:83%!important}
+ .rr-folder{width:100px!important}
+}
