@@ -34,16 +34,24 @@ document.documentElement.dataset.theme=next;localStorage.setItem('trr-theme',nex
 }
 function home(){
 document.body.classList.add('immersive-home');
-view.innerHTML='<div class="rr-immersive"><section class="rr-entry" aria-label="The Reading Room entrance"><button class="rr-start" type="button" aria-label="Start"><img src="./start-button-source.webp" alt="Start"></button><button class="rr-theme" type="button">DARK</button></section><section class="rr-world" hidden><div class="rr-corner">THE READING ROOM</div><img class="rr-stars-art" src="./blue-hanging-stars-source.webp" alt="" aria-hidden="true"><nav class="rr-home-menu" aria-label="Explore The Reading Room"><a class="rr-home-link rr-welcome-link" href="#/archive"><img src="./welcome-to-my-world-source.webp" alt="Welcome to my world"></a><a class="rr-home-link rr-memories-link" href="#/memories"><img src="./memories-plaque-source.webp" alt="These memories make me smile"></a><a class="rr-home-link rr-achievement-link" href="#/achievements"><img src="./achievement-made-source.webp" alt="Achievement made"></a></nav><button class="rr-theme" type="button">DARK</button></section></div>';
+view.innerHTML='<div class="rr-immersive"><section class="rr-entry" aria-label="The Reading Room entrance"><button class="rr-start" type="button" aria-label="Start"><img src="./start-button-source.webp" alt="Start"></button><button class="rr-theme" type="button" aria-label="Toggle appearance"><span class="rr-switch-word">LIGHT</span><span class="rr-switch-lever"></span></button></section><section class="rr-world" hidden><div class="rr-corner">THE READING ROOM</div><nav class="rr-home-menu" aria-label="Explore The Reading Room"><a class="rr-home-link rr-welcome-link" href="#/archive"><img src="./welcome-to-my-world-source.webp" alt="Welcome to my world"></a><a class="rr-home-link rr-memories-link" href="#/memories"><img src="./memories-plaque-source.webp" alt="These memories make me smile"></a><a class="rr-home-link rr-achievement-link" href="#/achievements"><img src="./achievement-made-source.webp" alt="Achievement made"></a><a class="rr-folder rr-folder-achievements" href="#/achievements" aria-label="Achievements"><span class="rr-folder-icon"></span><span>achievements</span></a><a class="rr-folder rr-folder-thoughts" href="#/archive" aria-label="Nu thoughts"><span class="rr-folder-icon"></span><span>nu thoughts</span></a></nav><button class="rr-theme" type="button" aria-label="Toggle appearance"><span class="rr-switch-word">LIGHT</span><span class="rr-switch-lever"></span></button></section></div>';
 const entry=view.querySelector('.rr-entry'),world=view.querySelector('.rr-world');
 view.querySelectorAll('.rr-theme').forEach(b=>b.addEventListener('click',flipTheme));
 updateThemeLabels();
 view.querySelector('.rr-start').addEventListener('click',()=>{
-entry.classList.add('rr-leaving');
-window.setTimeout(()=>{entry.hidden=true;world.hidden=false;document.body.classList.add('rr-in-world');},220);
+ entry.classList.add('rr-leaving');
+ window.setTimeout(()=>{entry.hidden=true;world.hidden=false;document.body.classList.add('rr-in-world');placeHomeObjects();},220);
 });
 }
-
+function placeHomeObjects(){
+ const menu=view.querySelector('.rr-home-menu');if(!menu)return;
+ const welcome=menu.querySelector('.rr-welcome-link');
+ welcome.style.left='50%';welcome.style.top='50%';
+ const items=[...menu.querySelectorAll('.rr-memories-link,.rr-achievement-link,.rr-folder')];
+ const spots=[[13,24],[83,24],[17,78],[81,78]];
+ for(let i=spots.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[spots[i],spots[j]]=[spots[j],spots[i]];}
+ items.forEach((el,i)=>{el.style.left=spots[i][0]+'%';el.style.top=spots[i][1]+'%';});
+}
 function bookshelf(){
 const books=[['The Human Condition','Hannah Arendt','POLITICAL THEORY'],['Ways of Seeing','John Berger','ART & CULTURE'],['The Argumentative Indian','Amartya Sen','INDIA & IDEAS'],['The Fire Next Time','James Baldwin','ESSAYS']];
 const rows=books.map((b,i)=>'<div class="shelf-entry"><span class="shelf-no">0'+(i+1)+'</span><div class="mini-spine spine-'+i+'"></div><div><strong>'+esc(b[0])+'</strong><small>'+esc(b[1])+'</small></div><span class="shelf-tag">'+esc(b[2])+'</span></div>').join('');
@@ -51,10 +59,10 @@ const works=[['The Plaintiff Is a God','New Delhi Review of Books','https://www.
 const workRows=works.map((w,i)=>'<a class="shelf-entry shelf-work" href="'+esc(w[2])+'" target="_blank" rel="noopener noreferrer"><span class="shelf-no">0'+(i+1)+'</span><span class="mini-spine spine-'+(i%4)+'"></span><span><strong>'+esc(w[0])+'</strong><small>'+esc(w[1])+'</small></span><span class="shelf-tag">'+esc(w[3])+' ↗</span></a>').join('');
 return shell('REFERENCE 05 / READING REGISTER','The Bookshelf','A living catalogue of books, passages, marginalia and ideas worth returning to.','<div class="shelf-intro"><p>This shelf grows alongside the writing: books read, books revisited and ideas worth returning to. Reviews and reading notes are filed in <a href="#/books-reviewed">Books Reviewed ↗</a>.</p></div><div class="shelf-register">'+rows+'</div><h2 class="shelf-work-heading">Selected writing</h2><div class="shelf-register">'+workRows+'</div><p class="shelf-footnote">A WORKING REGISTER · IN NO PARTICULAR ORDER</p>');
 }
-function about(){return shell('RECORD 00 / ABOUT THE KEEPER','About this place','A note on the person keeping the archive.','<div class="about-record"><div class="about-seal"><span>R</span><small>EST. MMXXVI</small></div><div><p>The Reading Room is my personal space for writing and collecting. I write about political life, books, culture and the things that make the world a little more legible.</p><p>It is an independent, evolving archive, curated slowly and with curiosity. New entries are collected and read here, within this site.</p><div class="signature">— Sarvagya</div></div></div>');}
+function about(){return shell('RECORD 00 / ABOUT THE KEEPER','About this place','A note on the person keeping the archive.','<div class="about-record"><div><p>The Reading Room is my personal space for writing and collecting. I write about political life, books, culture and the things that make the world a little more legible.</p><p>It is an independent, evolving archive, curated slowly and with curiosity.</p><div class="signature">— Sarvagya</div></div></div>');}
 function cleanArticle(html){
 const doc=new DOMParser().parseFromString(html||'','text/html');
-doc.querySelectorAll('script,style,iframe,form,object,embed').forEach(n=>n.remove());
+doc.querySelectorAll('script,style,iframe,form,object,embed,button,[role=\"button\"],.image-controls,.image-toolbar,.image-zoom,.image-expand,.caption-controls').forEach(n=>n.remove());
 doc.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{if(/^on/i.test(a.name)||(['href','src','xlink:href'].includes(a.name)&&/^\s*javascript:/i.test(a.value)))n.removeAttribute(a.name);});
 if(n.tagName==='A'){const h=n.getAttribute('href')||'';if(/^https?:/i.test(h)){n.setAttribute('target','_blank');n.setAttribute('rel','noopener noreferrer');}}
 if(n.tagName==='IMG'){n.loading='lazy';n.decoding='async';}});
