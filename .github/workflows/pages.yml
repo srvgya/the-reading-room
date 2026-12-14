@@ -45,7 +45,7 @@ jobs:
               ns = {"content": "http://purl.org/rss/1.0/modules/content/", "dc": "http://purl.org/dc/elements/1.1/", "media": "http://search.yahoo.com/mrss/"}
               for item in root.findall(".//item"):
                   def val(name):
-                      node = item.find(name)
+                      node = item.find(name, ns) if ":" in name else item.find(name)
                       return node.text or "" if node is not None else ""
                   body = val("content:encoded") or val("description")
                   link = val("link")
