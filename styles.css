@@ -1123,3 +1123,32 @@ a,button{cursor:url('./pixel-cursor-source.webp') 4 4,pointer}
 html,body,.site-shell,.rr-immersive,.rr-immersive a,.rr-immersive button,a,button{
  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M2 1 L2 13 L5 10 L8 15 L10 14 L7 9 L12 9 Z' fill='%23ffffff' stroke='%23111111' stroke-width='1.2'/%3E%3C/svg%3E") 2 1,auto;
 }
+
+/* Compact monthly index inspired by the supplied archive reference */
+.month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 28px;max-width:1050px;margin:30px auto 70px}
+.month-card{display:flex;min-width:0;flex-direction:column;gap:9px;text-decoration:none;color:var(--ink)}
+.month-image{display:block;width:100%;aspect-ratio:1.48;overflow:hidden;border-radius:12px;background:var(--wash)}
+.month-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.month-card:hover .month-image img{transform:scale(1.025)}
+.month-image-placeholder{display:flex;width:100%;height:100%;align-items:center;justify-content:center;color:var(--muted);font:10px var(--mono);letter-spacing:.12em}
+.month-label{font:13px/1.3 var(--mono);letter-spacing:.035em;color:var(--ink)}
+.month-count{font:11px/1.3 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.month-card:hover .month-label{color:var(--accent)}
+.month-back{display:inline-block;margin:24px 0 0;font:10px var(--mono);letter-spacing:.1em;color:var(--muted)}
+/* Minimal switch: no words, no oversized housing */
+.rr-theme{position:relative!important;width:52px!important;min-width:52px!important;height:30px!important;padding:0!important;border:1px solid currentColor!important;border-radius:2px!important;background:transparent!important;box-shadow:none!important}
+.rr-switch-lever{position:absolute!important;left:3px!important;right:auto!important;top:3px!important;width:22px!important;height:22px!important;background:#f2f0e8!important;border:1px solid #171715!important;box-shadow:1px 1px 0 currentColor!important;transform:none!important;transition:left .18s ease!important}
+:root[data-theme="dark"] .rr-switch-lever{left:25px!important;transform:none!important}
+.rr-theme:after{display:none!important}
+.rr-entry .rr-theme{width:52px!important;height:30px!important;min-width:52px!important}
+.rr-entry .rr-switch-lever{background:#171715!important;border-color:#f3efe5!important}
+.rr-world .rr-theme{color:var(--ink)!important}
+.rr-entry{background:#171a18!important}
+:root[data-theme="light"] .rr-entry{background:#f5f1e8!important}
+:root[data-theme="light"] .rr-entry .rr-switch-lever{background:#f5f1e8!important;border-color:#171715!important;box-shadow:1px 1px 0 #171715!important}
+:root[data-theme="light"] .rr-entry .rr-theme{color:#171715!important}
+:root[data-theme="light"] .rr-entry .rr-start img{filter:none!important}
+.rr-folder{font-weight:400!important;letter-spacing:0!important}
+.rr-folder span:last-child{font-weight:400!important}
+@media(max-width:720px){.month-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.month-label{font-size:11px}.month-count{font-size:10px}}
+@media(max-width:420px){.month-grid{grid-template-columns:1fr 1fr;gap:18px 10px}}
