@@ -1055,3 +1055,66 @@ body,.site-shell,.masthead,.topline,.access-strip,footer,.archive-page,.reader-p
 .achievement-record em{color:var(--ink)}
 .achievement-loading{color:var(--muted);font:14px var(--serif)}
 @media(max-width:600px){.achievement-record{margin-top:42px}.achievement-record li{font-size:14px}.achievement-record h2{margin-top:38px}}
+
+
+/* Landing page: randomized keepsakes, restrained scale and tactile switch */
+.rr-world{background:#f5f1e8!important;color:#171715!important}
+:root[data-theme="dark"] .rr-world{background:#171a18!important;color:#f3efe5!important}
+.rr-corner{font:500 10px "DM Mono",monospace;letter-spacing:.18em}
+.rr-home-menu{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;display:block!important;overflow:hidden!important}
+.rr-home-link,.rr-folder{position:absolute!important;transform:translate(-50%,-50%)!important}
+.rr-home-link img{display:block!important;width:auto!important;height:auto!important;max-width:min(27vw,310px)!important;max-height:25vh!important;object-fit:contain!important;mix-blend-mode:normal!important;filter:none!important}
+.rr-welcome-link img{max-width:min(42vw,500px)!important;max-height:32vh!important}
+.rr-memories-link img{max-width:min(25vw,270px)!important;max-height:22vh!important}
+.rr-achievement-link img{max-width:min(19vw,205px)!important;max-height:18vh!important}
+.rr-home-link:hover{transform:translate(-50%,-50%) scale(1.035)!important}
+.rr-folder{display:flex!important;flex-direction:column;align-items:center;gap:7px;width:clamp(92px,11vw,140px);color:#111!important;text-decoration:none!important;font:500 clamp(11px,1.1vw,14px)/1.1 "DM Mono",monospace!important;letter-spacing:.015em}
+.rr-folder-icon{position:relative;display:block;width:72px;height:49px;background:#f2dc43;border:2px solid #111;box-shadow:3px 3px 0 #111;image-rendering:pixelated}
+.rr-folder-icon:before{content:"";position:absolute;left:3px;top:-10px;width:29px;height:10px;background:#f2dc43;border:2px solid #111;border-bottom:0}
+.rr-folder:hover{transform:translate(-50%,-50%) translateY(-5px)!important}
+.rr-folder-thoughts .rr-folder-icon{background:#f5df4a}
+.rr-folder-thoughts .rr-folder-icon:before{background:#f5df4a}
+.rr-theme{width:142px!important;height:48px!important;padding:0 12px!important;justify-content:center!important;gap:8px!important;border:1px solid currentColor!important;border-radius:3px!important;background:transparent!important;color:inherit!important;font:10px "DM Mono",monospace!important;letter-spacing:.12em!important}
+.rr-switch-word{position:relative;z-index:2;margin-right:38px}
+.rr-switch-lever{position:absolute;right:8px;top:6px;width:30px;height:34px;background:#f2f0e8;border:2px solid #171715;box-shadow:2px 2px 0 currentColor;transition:transform .22s ease}
+.rr-theme:after{content:"";position:absolute;right:21px;top:10px;width:4px;height:27px;background:#171715;transform:rotate(0deg);transform-origin:bottom center;pointer-events:none}
+:root[data-theme="dark"] .rr-switch-lever{transform:translateX(-88px)}
+:root[data-theme="dark"] .rr-theme:after{right:109px;transform:rotate(0deg)}
+:root[data-theme="dark"] .rr-theme{color:#f3efe5!important}
+.rr-entry{background:#171a18!important}
+.rr-start{width:min(199px,45vw)!important;aspect-ratio:199/91!important;border:0!important;box-shadow:none!important;background:transparent!important}
+.rr-start img{display:block;width:100%;height:100%;object-fit:contain}
+.rr-start:hover{transform:translate(-50%,-50%) scale(1.04)!important;box-shadow:none!important}
+.rr-start:active{transform:translate(-50%,-50%) scale(.97)!important;box-shadow:none!important}
+.rr-entry .rr-theme{color:#f3efe5!important}
+.rr-entry .rr-switch-lever{background:#171715!important;border-color:#f3efe5!important;box-shadow:2px 2px 0 #f3efe5!important}
+.rr-entry .rr-theme:after{background:#f3efe5!important}
+.rr-world .rr-theme{color:inherit!important}
+:root[data-theme="dark"] .rr-home-link img{filter:none!important;mix-blend-mode:normal!important}
+:root[data-theme="dark"] .rr-folder{filter:none!important}
+:root[data-theme="dark"] .rr-theme:before{display:none!important}
+.rr-immersive{cursor:url('./pixel-cursor-source.webp') 4 4,auto}
+.rr-immersive a,.rr-immersive button{cursor:url('./pixel-cursor-source.webp') 4 4,pointer}
+html,body,.site-shell{cursor:url('./pixel-cursor-source.webp') 4 4,auto}
+a,button{cursor:url('./pixel-cursor-source.webp') 4 4,pointer}
+.achievement-record{max-width:760px!important;margin:22px auto 36px!important;font-family:"DM Mono",monospace!important;font-size:12px!important;line-height:1.55!important}
+.achievement-record .year{font:500 30px/1 "DM Mono",monospace!important;margin:28px 0 0!important;padding-top:12px!important}
+.achievement-record h3{font:500 10px/1.3 "DM Mono",monospace!important;letter-spacing:.09em!important;margin:16px 0 4px!important}
+.achievement-record ul{margin:4px 0 14px!important;padding-left:17px!important}
+.achievement-record li{padding:2px 0!important;line-height:1.5!important}
+.achievement-record a{color:var(--accent-deep)!important}
+.achievement-record .year:first-child{margin-top:0!important}
+.reader-content figure{margin:1.3em 0!important}
+.reader-content figcaption{display:none!important}
+.reader-content img{margin:1.3em auto!important}
+.reader-content button,.reader-content [role="button"],.reader-content .image-controls,.reader-content .image-toolbar,.reader-content .image-zoom,.reader-content .image-expand{display:none!important}
+.reader-content .caption-controls,.reader-content .image-caption-actions{display:none!important}
+@media(max-width:700px){
+ .rr-home-link img{max-width:34vw!important;max-height:20vh!important}
+ .rr-welcome-link img{max-width:70vw!important;max-height:25vh!important}
+ .rr-memories-link img{max-width:35vw!important;max-height:18vh!important}
+ .rr-achievement-link img{max-width:28vw!important;max-height:15vh!important}
+ .rr-folder{width:90px!important;font-size:10px!important}
+ .rr-folder-icon{width:58px;height:40px}
+ .achievement-record{font-size:11px!important}
+}
