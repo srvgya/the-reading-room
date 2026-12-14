@@ -1152,3 +1152,28 @@ html,body,.site-shell,.rr-immersive,.rr-immersive a,.rr-immersive button,a,butto
 .rr-folder span:last-child{font-weight:400!important}
 @media(max-width:720px){.month-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.month-label{font-size:11px}.month-count{font-size:10px}}
 @media(max-width:420px){.month-grid{grid-template-columns:1fr 1fr;gap:18px 10px}}
+
+/* Final override: compact unlabeled switch, like a small physical toggle */
+.rr-theme{
+ position:fixed!important;top:19px!important;right:24px!important;z-index:30!important;
+ display:block!important;width:38px!important;min-width:38px!important;max-width:38px!important;
+ height:24px!important;min-height:24px!important;padding:0!important;margin:0!important;
+ border:1px solid currentColor!important;border-radius:2px!important;
+ background:transparent!important;box-shadow:none!important;overflow:visible!important;
+ font-size:0!important;line-height:0!important;color:inherit!important;
+}
+.rr-theme .rr-switch-lever{
+ position:absolute!important;display:block!important;left:2px!important;right:auto!important;top:2px!important;
+ width:16px!important;height:18px!important;margin:0!important;padding:0!important;
+ background:#f2f0e8!important;border:1px solid #171715!important;
+ box-shadow:1px 1px 0 currentColor!important;transform:none!important;
+}
+:root[data-theme="dark"] .rr-theme .rr-switch-lever{left:18px!important;background:#171715!important;border-color:#f2f0e8!important}
+.rr-theme:before,.rr-theme:after{display:none!important;content:none!important}
+.rr-entry .rr-theme{position:absolute!important;top:19px!important;right:24px!important}
+.rr-world .rr-theme{position:fixed!important;top:19px!important;right:24px!important}
+.rr-entry{background:#f5f1e8!important;color:#171715!important}
+:root[data-theme="dark"] .rr-entry{background:#171a18!important;color:#f3efe5!important}
+.rr-entry .rr-start{z-index:2}
+.rr-entry .rr-start img{filter:none!important}
+@media(max-width:600px){.rr-theme{top:14px!important;right:14px!important}}
