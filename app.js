@@ -26,7 +26,7 @@ return'<div class="essay-grid">'+items.map((p,i)=>{const body=p.content||p.descr
 function shell(eyebrow,title,intro,content){return'<section class="archive-page"><div class="page-heading"><div class="page-code">'+esc(eyebrow)+'</div><h1>'+esc(title)+'<span>.</span></h1><p>'+esc(intro)+'</p><div class="heading-rule"><span>THE READING ROOM / INDEXED PAPERS</span><span>'+String(posts.length).padStart(3,'0')+' ENTRIES IN RECORD</span></div></div>'+content+'</section>';}
 function updateThemeLabels(){
 const dark=document.documentElement.dataset.theme==='dark';
-document.querySelectorAll('.rr-theme').forEach(b=>{b.textContent=dark?'LIGHT':'DARK';b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');b.setAttribute('aria-pressed',String(dark));});
+document.querySelectorAll('.rr-theme').forEach(b=>{const label=b.querySelector('.rr-switch-word');if(label)label.textContent=dark?'DARK':'LIGHT';else b.textContent=dark?'LIGHT':'DARK';b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');b.setAttribute('aria-pressed',String(dark));});
 }
 function flipTheme(){
 const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
