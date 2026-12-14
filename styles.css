@@ -1177,3 +1177,19 @@ html,body,.site-shell,.rr-immersive,.rr-immersive a,.rr-immersive button,a,butto
 .rr-entry .rr-start{z-index:2}
 .rr-entry .rr-start img{filter:none!important}
 @media(max-width:600px){.rr-theme{top:14px!important;right:14px!important}}
+
+/* Essay archive: individual pieces, aligned to the page edge */
+.essay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;width:100%;max-width:none;margin:30px 0 64px;justify-items:stretch}
+.essay-card{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:8px;text-decoration:none;color:var(--ink)}
+.essay-card-image{display:block;width:100%;aspect-ratio:1.48;overflow:hidden;border-radius:10px;background:var(--wash)}
+.essay-card-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.essay-card:hover .essay-card-image img{transform:scale(1.025)}
+.essay-card-no-image{display:flex;align-items:center;justify-content:center}
+.essay-card-no-image span{font:10px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.essay-card-title{font:15px/1.35 var(--mono);font-weight:400;letter-spacing:.01em}
+.essay-card-meta{font:10px/1.4 var(--mono);letter-spacing:.07em;color:var(--muted);text-transform:lowercase}
+.essay-card-meta i{font-style:normal;padding:0 4px}
+.essay-card:hover .essay-card-title{color:var(--accent)}
+.month-grid,.month-card,.month-label,.month-count{display:none!important}
+@media(max-width:760px){.essay-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.essay-card-title{font-size:12px}}
+@media(max-width:460px){.essay-grid{grid-template-columns:1fr 1fr;gap:18px 10px}.essay-card-image{aspect-ratio:1.2}}
